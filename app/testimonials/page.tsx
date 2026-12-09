@@ -25,25 +25,24 @@ export default function TestimonialsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-green-800 to-green-700 py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
+      <section className="relative bg-green-700 py-20 overflow-hidden">
         <motion.div
           className="relative z-10 max-w-3xl mx-auto px-6 text-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-5xl md:text-7xl font-[impact] text-white mb-6 tracking-wide">
+          <h1 className="text-5xl md:text-7xl font-display text-white mb-6 tracking-wide">
             CLIENT REVIEWS
           </h1>
           <p className="text-lg md:text-2xl text-white/90">
-            Don&apos;t just take our word for it — here&apos;s what our clients say about Brighton Road Landscaping.
+            Every review below is from a real customer on Google.
           </p>
           <a
             href="https://share.google/5v5xiQz6FsFcyhFgh"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 bg-white rounded-full px-5 py-3 shadow-lg hover:shadow-xl hover:scale-105 transition"
+            className="mt-8 inline-flex items-center gap-3 bg-white rounded-full px-5 py-3 hover:bg-green-50 transition-colors"
             aria-label="Read our reviews on Google"
           >
             <GoogleG className="w-7 h-7" />
@@ -53,13 +52,12 @@ export default function TestimonialsPage() {
               ))}
             </span>
             <span className="font-bold text-gray-900">5.0 on Google</span>
-            <span className="text-green-700 font-semibold text-sm">→</span>
           </a>
         </motion.div>
       </section>
 
       {/* Reviews — masonry columns so varying lengths stay tidy */}
-      <section className="py-16 md:py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-16 md:py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
             {REVIEWS.map((r, i) => (
@@ -69,7 +67,7 @@ export default function TestimonialsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
                 viewport={{ once: true }}
-                className="mb-6 break-inside-avoid bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow border border-gray-100 p-6"
+                className="mb-6 break-inside-avoid bg-white rounded-lg border border-gray-200 p-6"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -83,7 +81,6 @@ export default function TestimonialsPage() {
                       </div>
                     </div>
                   </div>
-                  <GoogleG className="w-5 h-5 shrink-0" />
                 </div>
                 <p className="text-gray-700 leading-relaxed">{r.text}</p>
               </motion.div>
@@ -109,14 +106,14 @@ export default function TestimonialsPage() {
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
               >
-                <p className="text-5xl font-[impact] text-white">{s.num}</p>
+                <p className="text-5xl font-display text-white">{s.num}</p>
                 <p className="text-white/80 mt-2">{s.label}</p>
               </motion.div>
             ))}
           </div>
           <div className="text-center mt-12">
             <Link href="/quote">
-              <button className="bg-white text-green-800 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition transform hover:scale-105">
+              <button className="bg-white text-green-800 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition">
                 Get Your Free Quote
               </button>
             </Link>

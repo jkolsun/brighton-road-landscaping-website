@@ -12,12 +12,27 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
   width: 100%;
+}
+
+/* Headings: Barlow Condensed, bold. One class so every page matches. */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #4f9d72;
+  outline-offset: 2px;
 }
 
 /* Cleaner mobile feel: no blue tap flash, smoother momentum scroll */

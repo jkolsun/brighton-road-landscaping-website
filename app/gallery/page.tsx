@@ -85,43 +85,20 @@ export default function GalleryPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-green-800 via-green-700 to-green-900 py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-green-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-green-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-
+      <section className="relative bg-green-700 py-24 overflow-hidden">
         <motion.div
           className="relative z-10 max-w-7xl mx-auto px-6 text-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-5xl md:text-7xl font-[impact] text-white mb-6 tracking-wide">
+          <h1 className="text-5xl md:text-7xl font-display text-white mb-6 tracking-wide">
             OUR WORK
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto font-light">
-            Browse our portfolio of completed projects across Montgomery County
+          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
+            Beds, patios, walkways and cleanups from jobs across Montgomery County and the Main Line.
           </p>
-          <div className="mt-8 flex items-center justify-center gap-8 text-white/80">
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white">{IMAGES.length}+</p>
-              <p className="text-sm">Projects</p>
-            </div>
-            <div className="w-px h-12 bg-white/30"></div>
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white">5.0</p>
-              <p className="text-sm">Star Rating</p>
-            </div>
-            <div className="w-px h-12 bg-white/30"></div>
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white">100%</p>
-              <p className="text-sm">Satisfaction</p>
-            </div>
-          </div>
         </motion.div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-white"
-          style={{ clipPath: 'polygon(0 100%, 100% 100%, 100% 0, 0 80%)' }}></div>
       </section>
 
       {/* Gallery Grid — uniform tiles, no filters */}
@@ -137,7 +114,7 @@ export default function GalleryPage() {
                 viewport={{ once: true, margin: '0px 0px -10% 0px' }}
                 transition={{ duration: 0.35, delay: (index % 4) * 0.05 }}
                 onClick={() => openLightbox(index)}
-                className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer bg-gray-200 shadow-sm hover:shadow-xl transition-shadow"
+                className="group relative aspect-[4/3] rounded-md overflow-hidden cursor-pointer bg-gray-200"
                 aria-label={`View project photo ${index + 1}`}
               >
                 <Image
@@ -168,20 +145,20 @@ export default function GalleryPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-4">
-            Ready for Your Own Transformation?
+          <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-4">
+            Start With a Free Quote
           </h2>
           <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Every project in our gallery started with a simple quote request. Let us bring your vision to life.
+            Every job on this page started with a quote request. Tell us what you have in mind.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote">
-              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
+              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition-all duration-300">
                 Get a Free Quote
               </button>
             </Link>
             <Link href="/services">
-              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg transform hover:scale-105 transition-all duration-300">
+              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300">
                 View Services
               </button>
             </Link>

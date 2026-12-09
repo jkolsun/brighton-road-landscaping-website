@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import Slideshow from '@/components/Slideshow'
-import { CheckCircleIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 
 const services = {
   'hardscaping': {
@@ -162,7 +162,7 @@ export default function ServiceDetailPage() {
   return (
     <>
       {/* Green Hero Banner */}
-      <section className="relative bg-gradient-to-r from-green-800 to-green-700 py-32">
+      <section className="relative bg-green-700 py-32">
         <div className="absolute inset-0">
           <Image
             src={service.hero.image}
@@ -177,10 +177,10 @@ export default function ServiceDetailPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-5xl md:text-7xl font-[impact] text-white mb-6 tracking-wide">
+          <h1 className="text-5xl md:text-7xl font-display text-white mb-6 tracking-wide">
             {service.name.toUpperCase()}
           </h1>
-          <p className="text-2xl md:text-3xl text-white/90 font-light">
+          <p className="text-2xl md:text-3xl text-white/90">
             {service.hero.title}
           </p>
         </motion.div>
@@ -203,7 +203,7 @@ export default function ServiceDetailPage() {
                 className={`flex items-center p-8 md:p-12 lg:p-20 ${imageOnRight ? '' : 'md:order-2'}`}
               >
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-6">
+                  <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-6">
                     {section.title}
                   </h2>
                   <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
@@ -222,9 +222,8 @@ export default function ServiceDetailPage() {
                   )}
                   
                   <Link href="/quote">
-                    <button className="mt-6 bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transform hover:scale-105 transition inline-flex items-center gap-2">
+                    <button className="mt-6 bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition ">
                       Get a Quote
-                      <ArrowRightIcon className="w-5 h-5" />
                     </button>
                   </Link>
                 </div>
@@ -264,9 +263,9 @@ export default function ServiceDetailPage() {
       })}
 
       {/* Service Area Section */}
-      <section className="bg-gradient-to-br from-green-50 to-white py-16">
+      <section className="bg-green-50 py-16">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h3 className="text-3xl font-[impact] text-gray-900 mb-6">
+          <h3 className="text-3xl font-display text-gray-900 mb-6">
             Serving Montgomery County, PA
           </h3>
           <p className="text-lg text-gray-700 leading-relaxed">

@@ -36,7 +36,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop: centered nav links */}
-        <nav className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-9 font-[Impact] tracking-wide">
+        <nav className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-9 font-display tracking-wide">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} className="text-xl lg:text-2xl text-white hover:text-green-300 transition-colors drop-shadow-lg">{l.label}</Link>
           ))}
@@ -45,18 +45,18 @@ export default function Header() {
         {/* Desktop: socials + quote (right) */}
         <div className="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
-            <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
+            <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
+            <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
           </div>
           <Link href="/quote">
-            <button className="bg-green-600 hover:bg-green-500 text-white px-6 py-2.5 rounded-full font-semibold text-base lg:text-lg shadow-xl transition transform hover:scale-105 whitespace-nowrap">Get a Quote</button>
+            <button className="bg-green-600 hover:bg-green-500 text-white px-6 py-2.5 rounded-full font-semibold text-base lg:text-lg shadow-xl transition whitespace-nowrap">Get a Quote</button>
           </Link>
         </div>
 
         {/* Mobile: social + phone buttons + hamburger */}
         <div className="md:hidden ml-auto flex items-center gap-2">
-          <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
-          <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
+          <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
+          <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
           <a href="tel:4845351936" aria-label="Call" className="w-9 h-9 rounded-full bg-[#16a34a] hover:bg-[#138a3e] flex items-center justify-center text-white transition"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg></a>
           <button onClick={() => setMenuOpen((o) => !o)} aria-label="Menu" className="text-white p-1.5 -mr-1">
             {menuOpen ? (
@@ -70,8 +70,8 @@ export default function Header() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0b4228]/98 backdrop-blur border-t border-white/10 px-6 py-5 mt-3">
-          <nav className="flex flex-col items-center gap-3 font-[Impact] text-white text-2xl">
+        <div className="md:hidden bg-[#0b4228] border-t border-white/10 px-6 py-5 mt-3">
+          <nav className="flex flex-col items-center gap-3 font-display text-white text-2xl">
             {NAV.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="hover:text-green-300 transition-colors">{l.label}</Link>
             ))}

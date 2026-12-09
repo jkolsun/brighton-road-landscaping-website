@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import { CheckCircleIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 
 // ————————————————————————————————————————————————————————————————
 // Winter Edition — Commercial Snow Removal
@@ -201,22 +201,18 @@ export default function CommercialSnowRemovalPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
-          <p className="text-amber-300 font-semibold uppercase tracking-[0.32em] text-xs md:text-sm mb-5 drop-shadow">
-            <span aria-hidden="true">❄ </span>Winter Edition<span aria-hidden="true"> ❄</span>
-          </p>
-          <h1 className="text-5xl md:text-7xl font-[impact] text-white tracking-wide mb-6 drop-shadow-2xl">
+          <h1 className="text-5xl md:text-7xl font-display text-white tracking-wide mb-6 drop-shadow-2xl">
             COMMERCIAL SNOW REMOVAL
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 font-light max-w-3xl mx-auto drop-shadow-lg">
+          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto drop-shadow-lg">
             The same Brighton Road crew that cares for your grounds all season —
             now keeping your parking lots, sidewalks, and entrances clear and
             safe all winter.
           </p>
           <div className="mt-10 flex justify-center">
             <Link href="/quote">
-              <button className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-xl font-semibold text-lg md:text-xl inline-flex items-center gap-2 transform hover:scale-105">
+              <button className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-xl font-semibold text-lg md:text-xl">
                 Get a Snow Removal Quote
-                <ArrowRightIcon className="w-5 h-5" aria-hidden="true" />
               </button>
             </Link>
           </div>
@@ -283,7 +279,7 @@ export default function CommercialSnowRemovalPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-6">
               Plowed, Treated, and Open for Business
             </h2>
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
@@ -304,7 +300,7 @@ export default function CommercialSnowRemovalPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl border border-[#e3ecf4] shadow-[0_10px_30px_-12px_rgba(13,42,72,0.18)] p-6"
+                className="bg-white rounded-lg border border-[#e3ecf4] p-6"
               >
                 <CheckCircleIcon className="w-7 h-7 text-green-700 mb-3" aria-hidden="true" />
                 <h3 className="font-bold text-gray-900 text-lg mb-1">{f.title}</h3>
@@ -317,14 +313,6 @@ export default function CommercialSnowRemovalPage() {
 
       {/* ——— Section 2: who it is for (deep evening navy, frosted cards) ——— */}
       <section className="relative bg-[#0d1b2b] py-16 md:py-24 overflow-hidden">
-        <div
-          className="absolute -top-24 left-1/4 w-[480px] h-[480px] rounded-full bg-green-500/10 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-32 right-[12%] w-[420px] h-[420px] rounded-full bg-amber-400/10 blur-3xl"
-          aria-hidden="true"
-        />
 
         <div className="relative max-w-6xl mx-auto px-6">
           <motion.div
@@ -334,10 +322,7 @@ export default function CommercialSnowRemovalPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <p className="text-amber-300/90 uppercase tracking-[0.3em] text-xs font-semibold mb-3">
-              <span aria-hidden="true">❄ </span>Who We Serve
-            </p>
-            <h2 className="text-3xl md:text-4xl font-[impact] text-white">
+            <h2 className="text-3xl md:text-4xl font-display text-white">
               Built for Commercial Properties
             </h2>
             <p className="text-[#b9cbdc] text-lg mt-4 max-w-3xl mx-auto leading-relaxed">
@@ -355,7 +340,7 @@ export default function CommercialSnowRemovalPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="bg-white/[0.07] backdrop-blur border border-white/10 rounded-2xl p-6"
+                className="bg-white/[0.06] border border-white/10 rounded-lg p-6"
               >
                 <span className="text-2xl text-[#bfe3ff] block mb-3" aria-hidden="true">
                   ❄
@@ -394,7 +379,7 @@ export default function CommercialSnowRemovalPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-6">
             The Same Family Crew, All Winter Long
           </h2>
           <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
@@ -422,7 +407,7 @@ export default function CommercialSnowRemovalPage() {
       </section>
 
       {/* ——— Service-area band ——— */}
-      <section className="bg-gradient-to-br from-green-50 to-white py-16">
+      <section className="bg-green-50 py-16">
         <motion.div
           className="max-w-4xl mx-auto px-6 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -430,7 +415,7 @@ export default function CommercialSnowRemovalPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl font-[impact] text-gray-900 mb-6">
+          <h2 className="text-3xl font-display text-gray-900 mb-6">
             Serving Montgomery County, PA — All Winter
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed">
@@ -444,11 +429,7 @@ export default function CommercialSnowRemovalPage() {
       </section>
 
       {/* ——— CTA: deep pine, warm glow ——— */}
-      <section className="relative bg-gradient-to-br from-green-800 to-green-900 py-16 md:py-24 overflow-hidden">
-        <div
-          className="absolute -top-20 right-1/4 w-[420px] h-[420px] rounded-full bg-amber-400/10 blur-3xl"
-          aria-hidden="true"
-        />
+      <section className="relative bg-green-700 py-16 md:py-24 overflow-hidden">
         <motion.div
           className="relative max-w-3xl mx-auto px-6 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -456,10 +437,7 @@ export default function CommercialSnowRemovalPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="text-amber-300/90 uppercase tracking-[0.3em] text-xs font-semibold mb-4">
-            <span aria-hidden="true">❄ </span>Winter Is Coming
-          </p>
-          <h2 className="text-3xl md:text-5xl font-[impact] text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-display text-white mb-6">
             Ready Before the First Storm
           </h2>
           <p className="text-green-100 text-lg md:text-xl leading-relaxed mb-10">
@@ -467,9 +445,8 @@ export default function CommercialSnowRemovalPage() {
             fits it — seasonal contract or per-storm.
           </p>
           <Link href="/quote">
-            <button className="brl-cta-glow bg-amber-400 hover:bg-amber-300 text-green-900 px-10 py-5 rounded-xl font-bold text-lg md:text-xl inline-flex items-center gap-2 transform hover:scale-105">
+            <button className="brl-cta-glow bg-amber-400 hover:bg-amber-300 text-green-900 px-10 py-5 rounded-xl font-bold text-lg md:text-xl">
               Get a Snow Removal Quote
-              <ArrowRightIcon className="w-5 h-5" aria-hidden="true" />
             </button>
           </Link>
         </motion.div>

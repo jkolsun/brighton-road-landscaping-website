@@ -16,15 +16,15 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'What services do you provide?',
     answer: (
       <>
-        <p>Brighton Road Landscaping is a full-service crew — here&apos;s what we do (tap any one to learn more):</p>
+        <p>Brighton Road Landscaping is a full-service crew. Tap any service to learn more:</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {SERVICES.map((s) => (
             <li key={s.href}>
               <Link
                 href={s.href}
-                className="inline-flex items-center gap-2 font-semibold text-green-700 hover:text-green-600 transition-colors"
+                className="font-semibold text-green-700 hover:text-green-600 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-600 transition-colors"
               >
-                <span className="text-green-500">→</span> {s.name}
+                {s.name}
               </Link>
             </li>
           ))}
@@ -75,33 +75,30 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="bg-gray-100 py-12 md:py-16">
-      <div className="max-w-3xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center text-gray-900">Frequently Asked Questions</h2>
-        <p className="text-center text-gray-600 mb-10">Everything you need to know before we get started.</p>
-        <div className="space-y-3">
+    <section className="bg-gray-50 py-14 md:py-24">
+      <div className="max-w-3xl mx-auto px-6">
+        <h2 className="text-4xl md:text-5xl font-display mb-8 md:mb-10 text-center text-gray-900">Frequently Asked Questions</h2>
+        <div className="border-t border-gray-300">
           {faqs.map((faq, index) => {
             const open = openIndex === index;
             return (
-              <div
-                key={index}
-                className={`rounded-2xl border bg-white shadow-sm transition-all ${open ? 'border-green-300 shadow-md' : 'border-gray-200 hover:border-green-200'}`}
-              >
+              <div key={index} className="border-b border-gray-300">
                 <button
                   type="button"
                   onClick={() => toggle(index)}
                   aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="group flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="text-lg font-bold text-gray-900">{faq.question}</span>
+                  <span className="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-green-700 transition-colors">{faq.question}</span>
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-700 text-white text-lg leading-none transition-transform ${open ? 'rotate-45' : ''}`}
+                    aria-hidden
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-700/40 text-green-700 text-xl leading-none transition-transform ${open ? 'rotate-45' : ''}`}
                   >
                     +
                   </span>
                 </button>
                 {open && (
-                  <div className="px-5 pb-5 -mt-1 leading-relaxed text-gray-700">{faq.answer}</div>
+                  <div className="pb-6 -mt-1 leading-relaxed text-gray-700 text-base md:text-lg">{faq.answer}</div>
                 )}
               </div>
             );

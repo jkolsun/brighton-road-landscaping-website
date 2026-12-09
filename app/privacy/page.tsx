@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
     <>
     <div className="bg-white">
       {/* Header band */}
-      <div className="bg-gradient-to-b from-green-800 to-green-700 text-white">
+      <div className="bg-green-700 text-white">
         <div className="mx-auto max-w-3xl px-6 py-16 md:py-20">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur">
             <ShieldCheck size={18} /> Your privacy matters

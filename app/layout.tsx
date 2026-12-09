@@ -1,5 +1,12 @@
 import '../styles/global.css'; // Correct relative path
 import Script from 'next/script';
+import { Barlow, Barlow_Condensed } from 'next/font/google';
+
+// Loaded fonts, so every phone renders the same type. The headings used to name
+// Impact, which iPhones don't have, so they fell back to Times on iOS.
+// Barlow is drawn from highway road signs, a fit for Brighton Road.
+const bodyFont = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
+const displayFont = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-display', display: 'swap' });
 import Header from './components/Header';
 import ScrollToTop from './components/ScrollToTop';
 import { Chatbot } from './components/Chatbot';
@@ -42,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body className="text-gray-800 min-h-screen">
         {/* Meta Pixel — base code (fires PageView on every page) */}
         <Script id="meta-pixel" strategy="afterInteractive">

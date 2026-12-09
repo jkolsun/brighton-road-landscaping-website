@@ -45,7 +45,7 @@ export default function FallCleanupPage() {
         <div className="grid md:grid-cols-2">
           <div className="flex items-center p-8 md:p-12 lg:p-20">
             <div>
-              <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-6">Before and after</h2>
+              <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-6">Before and after</h2>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
                 Real fall cleanups from our crew: a leaf-covered yard cleared down to the grass, and a yard cleaned up after a storm.
               </p>

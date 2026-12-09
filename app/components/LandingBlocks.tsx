@@ -3,21 +3,21 @@
 // framer-motion, so every word is in the HTML Google reads.
 import Image from 'next/image'
 import Link from 'next/link'
-import { CheckCircleIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import { PHONE, PHONE_TEL } from '@/lib/areas'
 
 export function Hero({ title, subtitle, image }: { title: string; subtitle: string; image: string }) {
   return (
-    <section className="relative bg-gradient-to-r from-green-800 to-green-700 py-28 md:py-32">
+    <section className="relative bg-green-700 py-28 md:py-32">
       <div className="absolute inset-0">
         <Image src={image} alt="" fill priority className="object-cover opacity-20" />
       </div>
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <h1 className="text-4xl md:text-6xl font-[impact] text-white mb-6 tracking-wide">{title}</h1>
+        <h1 className="text-4xl md:text-6xl font-display text-white mb-6 tracking-wide">{title}</h1>
         <p className="text-xl md:text-2xl text-white/90 font-light">{subtitle}</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg inline-flex items-center justify-center gap-2">
-            Get a Free Quote <ArrowRightIcon className="w-5 h-5" />
+            Get a Free Quote
           </Link>
           <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center">
             Call {PHONE}
@@ -34,7 +34,7 @@ export function Split({ title, children, image, imageAlt, gray, flip }: { title:
       <div className="grid md:grid-cols-2">
         <div className={`flex items-center p-8 md:p-12 lg:p-20 ${flip ? 'md:order-2' : ''}`}>
           <div>
-            <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-6">{title}</h2>
+            <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-6">{title}</h2>
             <div className="text-lg md:text-xl text-gray-700 leading-relaxed space-y-4">{children}</div>
           </div>
         </div>
@@ -63,17 +63,17 @@ export function ProjectCards({ heading, projects }: { heading: string; projects:
   return (
     <section className="bg-white py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-10 text-center">{heading}</h2>
+        <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-10 text-center">{heading}</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {projects.map((p) => (
-            <Link key={p.href} href={p.href} className="group block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition bg-white">
+            <Link key={p.href} href={p.href} className="group block rounded-lg overflow-hidden border border-gray-200 bg-white">
               <div className="relative h-56">
                 <Image src={p.image} alt={p.title} fill className="object-cover group-hover:scale-105 transition duration-500" sizes="(min-width: 768px) 33vw, 100vw" />
               </div>
               <div className="p-6">
-                <h3 className="text-2xl font-[impact] text-gray-900 mb-3">{p.title}</h3>
+                <h3 className="text-2xl font-display text-gray-900 mb-3">{p.title}</h3>
                 <p className="text-gray-700 leading-relaxed">{p.text}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-green-700 font-semibold">See this service <ArrowRightIcon className="w-4 h-4" /></span>
+                <span className="mt-4 inline-block text-green-700 font-semibold underline underline-offset-4 decoration-green-700/30 group-hover:decoration-green-700">See this service</span>
               </div>
             </Link>
           ))}
@@ -87,12 +87,12 @@ export function Faq({ heading, items }: { heading: string; items: { q: string; a
   return (
     <section className="bg-gray-50 py-16 md:py-20">
       <div className="max-w-3xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-[impact] text-gray-900 mb-8 text-center">{heading}</h2>
-        <div className="space-y-4">
+        <h2 className="text-3xl md:text-4xl font-display text-gray-900 mb-8 text-center">{heading}</h2>
+        <div className="border-t border-gray-300">
           {items.map((f) => (
-            <details key={f.q} className="bg-white rounded-lg shadow p-5 group">
+            <details key={f.q} className="border-b border-gray-300 py-5 group">
               <summary className="cursor-pointer font-semibold text-lg text-gray-900 list-none flex justify-between items-center gap-4">
-                {f.q}<span className="text-green-700 text-2xl leading-none group-open:rotate-45 transition">+</span>
+                {f.q}<span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-700/40 text-green-700 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p className="mt-3 text-gray-700 leading-relaxed">{f.a}</p>
             </details>
@@ -105,9 +105,9 @@ export function Faq({ heading, items }: { heading: string; items: { q: string; a
 
 export function AreaLinks({ heading, links }: { heading: string; links: { href: string; label: string }[] }) {
   return (
-    <section className="bg-gradient-to-br from-green-50 to-white py-14">
+    <section className="bg-green-50 py-14">
       <div className="max-w-5xl mx-auto px-6 text-center">
-        <h2 className="text-2xl md:text-3xl font-[impact] text-gray-900 mb-6">{heading}</h2>
+        <h2 className="text-2xl md:text-3xl font-display text-gray-900 mb-6">{heading}</h2>
         <div className="flex flex-wrap justify-center gap-3">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="px-4 py-2 rounded-full bg-white border border-green-200 text-green-800 hover:bg-green-700 hover:text-white transition font-medium">
@@ -122,13 +122,13 @@ export function AreaLinks({ heading, links }: { heading: string; links: { href: 
 
 export function CtaBand({ title, text }: { title: string; text: string }) {
   return (
-    <section className="bg-gradient-to-r from-green-800 to-green-700 py-16">
+    <section className="bg-green-700 py-16">
       <div className="max-w-4xl mx-auto px-6 text-center">
-        <h2 className="text-3xl md:text-5xl font-[impact] text-white mb-4">{title}</h2>
+        <h2 className="text-3xl md:text-5xl font-display text-white mb-4">{title}</h2>
         <p className="text-lg md:text-xl text-white/90 mb-8">{text}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg inline-flex items-center justify-center gap-2">
-            Get a Free Quote <ArrowRightIcon className="w-5 h-5" />
+            Get a Free Quote
           </Link>
           <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center">
             Call {PHONE}

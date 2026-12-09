@@ -60,7 +60,7 @@ export default function AboutUsSection() {
       viewport={{ once: true }}
       className="p-8 md:p-12 order-2 md:order-1"  // Added order classes
     >
-      <h1 className="text-4xl md:text-5xl font-[impact] text-gray-900 mb-6">
+      <h1 className="text-4xl md:text-5xl font-display text-gray-900 mb-6">
         About Brighton Road Landscaping
       </h1>
       <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
@@ -74,12 +74,12 @@ export default function AboutUsSection() {
       </p>
       <div className="flex flex-col sm:flex-row gap-4">
         <Link href="/quote">
-          <button className="bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg transition transform hover:scale-105">
+          <button className="bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg transition">
             Get a Quote
           </button>
         </Link>
         <Link href="/join">
-          <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-6 py-3 rounded-lg font-semibold transition transform hover:scale-105">
+          <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-6 py-3 rounded-lg font-semibold transition">
             Join Our Team
           </button>
         </Link>
@@ -108,7 +108,7 @@ export default function AboutUsSection() {
       {/* Meet Our Team Section - Bigger Text & Images */}
       <section className="px-6 py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-[impact] text-center text-gray-900 mb-16">
+          <h2 className="text-4xl md:text-5xl font-display text-center text-gray-900 mb-16">
             Meet Our Team
           </h2>
 
@@ -143,7 +143,7 @@ export default function AboutUsSection() {
      {/* Our Services Section - With Professional Icons */}
 <section className="py-20 px-6 bg-white">
   <div className="max-w-7xl mx-auto">
-    <h2 className="text-4xl md:text-5xl font-[impact] text-center text-gray-900 mb-12">
+    <h2 className="text-4xl md:text-5xl font-display text-center text-gray-900 mb-12">
       Our Services
     </h2>
     
@@ -174,7 +174,7 @@ export default function AboutUsSection() {
 
     <div className="text-center">
       <Link href="/services">
-        <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg transition transform hover:scale-105 text-lg">
+        <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg transition text-lg">
           View All Services
         </button>
       </Link>
