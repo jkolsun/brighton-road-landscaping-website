@@ -37,7 +37,7 @@ export const AREAS: Area[] = [
     where: 'about 3 miles from Plymouth Meeting, on the Schuylkill River',
     intro:
       'Conshohocken sits on the Schuylkill River about 3 miles from our Plymouth Meeting base. From compact borough yards to larger lots on the hills around town, we plan every patio, planting bed and drainage line to fit the space you actually have.',
-    image: '/images/hardscape-estate.jpg',
+    image: '/images/work/patio-gray-seat-wall-steps.jpg',
   },
   {
     slug: 'blue-bell-pa',
@@ -47,7 +47,7 @@ export const AREAS: Area[] = [
     where: 'in Whitpain Township, about 3 miles north of Plymouth Meeting',
     intro:
       'Blue Bell is in Whitpain Township, about 3 miles north of Plymouth Meeting. Larger lots and mature trees make it a natural fit for full landscape design and build projects, paver patios, and a fall cleanup that clears every bed before winter.',
-    image: '/images/retaining-wall.jpg',
+    image: '/images/work/walkway-flagstone-steps.jpg',
   },
   {
     slug: 'king-of-prussia-pa',
@@ -57,7 +57,7 @@ export const AREAS: Area[] = [
     where: 'in Upper Merion Township, about 6 miles west of Plymouth Meeting',
     intro:
       'King of Prussia is in Upper Merion Township, about 6 miles west of our base. We build patios, walkways and retaining walls, fix wet yards with French drains and grading, and take care of leaf removal and fall cleanups for homes and businesses across the township.',
-    image: '/images/hardscape.jpg',
+    image: '/images/work/walkway-curved-pavers.jpg',
   },
   {
     slug: 'audubon-pa',
@@ -87,7 +87,7 @@ export const AREAS: Area[] = [
     where: 'on the Main Line, about 8 miles from Plymouth Meeting',
     intro:
       'Wayne is on the Main Line, about 8 miles from our Plymouth Meeting base. We design and build landscapes and hardscapes that suit Main Line homes, from stone and paver patios to planting plans drawn to scale before any work begins.',
-    image: '/images/hardscape-estate.jpg',
+    image: '/images/work/patio-tan-seat-wall-steps.jpg',
   },
   {
     slug: 'bryn-mawr-pa',
@@ -107,7 +107,7 @@ export const AREAS: Area[] = [
     where: 'in Lower Merion, about 7 miles from Plymouth Meeting',
     intro:
       'Ardmore is in Lower Merion, about 7 miles from our base. Whether it is a smaller in-town yard or a larger property, we plan the patio, beds and drainage to scale, build it with one in-house crew, and come back in the fall to clear the leaves.',
-    image: '/images/retaining-wall.jpg',
+    image: '/images/work/front-stoop-and-walkway.jpg',
   },
   {
     slug: 'radnor-pa',
@@ -117,7 +117,7 @@ export const AREAS: Area[] = [
     where: 'in Radnor Township, Delaware County, about 6 miles from Plymouth Meeting',
     intro:
       'Radnor Township is about 6 miles from Plymouth Meeting, just over the line in Delaware County. We handle landscape design and installation, hardscaping, French drains and grading, and spring and fall cleanups for homes across the township.',
-    image: '/images/hardscape.jpg',
+    image: '/images/work/natural-stone-steps-from-deck.jpg',
   },
 ]
 
@@ -140,14 +140,14 @@ export const PROJECTS = [
   {
     href: '/services/hardscaping',
     title: 'Patios, Walkways & Retaining Walls',
-    text: 'Paver, brick and stone patios, walkways, steps, retaining walls and fireplaces, designed for your yard and built to last.',
-    image: '/images/hardscape-estate.jpg',
+    text: 'Paver, brick and stone patios, walkways, steps, retaining walls and fireplaces, designed for your yard and built from the base up.',
+    image: '/images/work/patio-gray-seat-wall-steps.jpg',
   },
   {
     href: '/services/drainage',
-    title: 'Drainage & Irrigation',
-    text: 'French drains, regrading, downspout drainage, catch basins and dry creek beds, plus automatic sprinkler systems.',
-    image: '/images/drainage-rivrock.jpg',
+    title: 'Drainage & Grading',
+    text: 'Channel drains, French drains, regrading, downspout drainage and river rock beds, plus automatic sprinkler systems.',
+    image: '/images/work/walkway-channel-drain.jpg',
   },
 ]
 

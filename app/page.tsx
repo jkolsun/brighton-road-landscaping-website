@@ -9,18 +9,36 @@ import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid';
 import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { REVIEWS } from '@/data/reviews';
+import HeroReel from '@/components/HeroReel';
+import LoopVideo from '@/components/LoopVideo';
 
 const FB_URL = 'https://www.facebook.com/BrightonRoadLandscaping';
 const IG_URL = 'https://www.instagram.com/brightonroadlandscaping/';
 const GOOGLE_REVIEWS_URL = 'https://share.google/5v5xiQz6FsFcyhFgh';
 
-// Hero carousel — one full-screen slide per service, each photo matched to the service.
-const SLIDES: { name: string; tagline: string; img: string; video?: string }[] = [
-  { name: 'Landscape Design & Build', tagline: 'Custom landscapes, designed and installed for your property.', img: '/images/projects/landscape-design-build-hero.jpg' },
-  { name: 'Hardscaping', tagline: 'Paver patios, walkways, and stonework built to last.', img: '/images/projects/hardscaping-hero.jpg' },
-  { name: 'Mulch & Garden Beds', tagline: 'Crisp, fresh beds that make the whole yard pop.', img: '/images/projects/IMG_2122.JPG' },
-  { name: 'Commercial Snow Removal', tagline: 'Plowing, salting, and sidewalk clearing that keep your property safe all winter.', img: '/images/snow.jpg' },
+// Hardscape work, each tile links to its part of the hardscaping page.
+const HARDSCAPE = [
+  { title: 'Paver Patios', href: '/services/hardscaping#patios', img: '/images/work/patio-gray-seat-wall-steps.jpg', alt: 'Gray paver patio with a seat wall and built-in steps' },
+  { title: 'Walkways', href: '/services/hardscaping#walkways', img: '/images/work/walkway-curved-pavers.jpg', alt: 'Curved paver walkway with a dark border, freshly finished' },
+  { title: 'Retaining Walls', href: '/services/hardscaping#retaining-walls', img: '/images/work/retaining-wall-arborvitae.jpg', alt: 'Stone retaining wall with a new row of arborvitae behind it' },
+  { title: 'Steps & Natural Stone', href: '/services/hardscaping#steps', img: '/images/work/walkway-flagstone-steps.jpg', alt: 'Curved flagstone walkway with wide stone steps' },
 ];
+
+// One patio, filmed by the crew from dig-out to finished (November 2026).
+const BUILD = [
+  { title: 'Dig out and grade', text: 'The old ground comes out and the area is graded and leveled.', clip: 'build-1-dig' },
+  { title: 'Base and compaction', text: 'Crushed stone goes down and is packed tight with a plate compactor.', clip: 'build-2-base' },
+  { title: 'Cut to fit', text: 'Edge pieces are cut on site so every border and corner fits tight.', clip: 'build-3-cut' },
+  { title: 'Pavers, wall and steps', text: 'The patio, the seat wall and the built-in steps go in together.', clip: 'build-4-lay' },
+  { title: 'Finished', text: 'Joints filled, surface cleaned and the beds along the wall planted.', clip: 'build-5-done' },
+];
+
+const MORE = [
+  { title: 'Drainage & Grading', href: '/services/drainage', img: '/images/work/walkway-channel-drain.jpg', alt: 'Paver walkway with a channel drain along the driveway', text: 'Channel drains, French drains and regrading that move water off patios and driveways and away from the house.' },
+  { title: 'Landscape Lighting', href: '/services/landscape-lighting', img: '/images/work/lighting-path-night.jpg', alt: 'Path lights glowing along a walkway and planting bed at night', text: 'Path lights along walkways and beds, and lights set into seat walls, planned along with the hardscape.' },
+  { title: 'Planting & Design', href: '/services/landscape-design', img: '/images/work/planting-mums.jpg', alt: 'Bed planted with red, yellow and pink mums', text: 'Planting plans drawn before we dig, then planted by the same crew: shrubs, screens and seasonal color.' },
+];
+
 const NAV = [
   { label: 'Services', href: '/services' },
   { label: 'Gallery', href: '/gallery' },
@@ -48,16 +66,8 @@ export default function Home() {
   const faqRef = useRef(null);
   const isFAQInView = useInView(faqRef, { once: true });
 
-  const [active, setActive] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const n = SLIDES.length;
-  const go = useCallback((d: number) => setActive((p) => (p + d + n) % n), [n]);
-
-  useEffect(() => {
-    const t = setInterval(() => setActive((p) => (p + 1) % n), 6500);
-    return () => clearInterval(t);
-  }, [n]);
 
   // Testimonials carousel
   const [review, setReview] = useState(0);
@@ -73,13 +83,6 @@ export default function Home() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [go]);
-
-  const slide = SLIDES[active];
 
   return (
     <div>
@@ -147,177 +150,149 @@ export default function Home() {
         )}
       </div>
 
-      {/* Hero — full-screen service carousel; scroll down for the full homepage */}
-      <div className="relative h-screen w-full overflow-hidden bg-black">
-        {SLIDES.map((s, idx) => (
-          <div key={s.name} className={`absolute inset-0 transition-opacity ease-in-out duration-[1200ms] ${idx === active ? 'opacity-100' : 'opacity-0'}`} aria-hidden={idx !== active}>
-            {s.video ? (
-              <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline poster={s.img} preload="auto">
-                <source src={s.video} type="video/mp4" />
-              </video>
-            ) : (
-              <Image src={s.img} alt={`${s.name} — Brighton Road Landscaping`} fill priority={idx === 0} sizes="100vw" className={`object-cover transition-transform ease-out duration-[7000ms] ${idx === active ? 'scale-110' : 'scale-100'}`} />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/55" />
-          </div>
-        ))}
-
-        <div className="relative z-20 h-full flex flex-col items-center justify-center text-center px-6">
-          <motion.div key={active} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }} className="max-w-5xl">
-            <h1 className="text-white font-display leading-[0.92] text-6xl md:text-8xl lg:text-9xl drop-shadow-2xl">{slide.name}</h1>
-            <p className="text-white/90 text-lg md:text-2xl mt-5 max-w-2xl mx-auto drop-shadow-lg">{slide.tagline}</p>
-            <div className="mt-9 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-              <Link href="/quote" className="w-full max-w-xs sm:w-auto">
-                <button className="w-full bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors">
+      {/* Hero: the crew's own job-site footage */}
+      <HeroReel>
+        <div className="h-full max-w-7xl mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-20">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}>
+            <h1 className="font-display text-white leading-[0.88] text-[3.6rem] sm:text-7xl md:text-8xl lg:text-[8.75rem] max-w-5xl [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
+              Built from<br /> the base up.
+              <span className="sr-only"> Hardscaping and landscaping in Plymouth Meeting, PA</span>
+            </h1>
+            <p className="text-white/90 text-lg md:text-2xl mt-5 max-w-2xl leading-snug [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+              Paver patios, walkways, retaining walls, drainage and lighting for homes across Montgomery County and the Main Line.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Link href="/quote" className="sm:w-auto">
+                <button className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-9 py-4 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors">
                   Get a Free Quote
                 </button>
               </Link>
-              <a href="tel:4845351936" className="w-full max-w-xs sm:w-auto">
-                <button className="w-full border-2 border-white/80 text-white hover:bg-white/10 px-10 py-[14px] rounded-lg font-semibold text-lg md:text-xl transition-colors">
+              <a href="tel:4845351936" className="sm:w-auto">
+                <button className="w-full sm:w-auto border-2 border-white/80 text-white hover:bg-white/10 px-9 py-[14px] rounded-lg font-semibold text-lg md:text-xl transition-colors">
                   Call (484) 535-1936
                 </button>
               </a>
             </div>
           </motion.div>
         </div>
+      </HeroReel>
 
-        {/* Desktop: arrows on the sides */}
-        <button onClick={() => go(-1)} aria-label="Previous service" className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronLeftIcon className="w-7 h-7" /></button>
-        <button onClick={() => go(1)} aria-label="Next service" className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronRightIcon className="w-7 h-7" /></button>
-
-        {/* Controls — dots, with arrows alongside them on mobile so they never cover the copy */}
-        <div className="absolute bottom-24 md:bottom-10 inset-x-0 z-30 flex items-center justify-center gap-4">
-          <button onClick={() => go(-1)} aria-label="Previous service" className="md:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronLeftIcon className="w-5 h-5" /></button>
-          <div className="flex items-center justify-center gap-3">
-            {SLIDES.map((s, idx) => (
-              <button key={s.name} onClick={() => setActive(idx)} aria-label={`Go to ${s.name}`} className={`h-2 rounded-full transition-all duration-300 ${idx === active ? 'w-9 bg-green-400' : 'w-2.5 bg-white/50 hover:bg-white/90'}`} />
-            ))}
-          </div>
-          <button onClick={() => go(1)} aria-label="Next service" className="md:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronRightIcon className="w-5 h-5" /></button>
-        </div>
-      </div>
-
-      {/* Complete Landscaping Services Section - FULL BLEED */}
-<section className="bg-white md:min-h-[600px]">
-  <div className="grid md:grid-cols-2 h-full">
-    <motion.div
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="flex items-center p-6 py-10 md:p-12 lg:p-20"
-    >
-      <div>
-        <h2 className="text-4xl md:text-5xl font-display text-gray-900 mb-6">
-          Complete Landscaping Services
-        </h2>
-        <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
-          Brighton Road Landscaping offers both residential and commercial landscaping services.
-          Located in Plymouth Meeting PA, we service the surrounding areas of King of Prussia,
-          Blue Bell, Conshohocken, Wayne, Bryn Mawr, Ardmore, and the Main Line, providing comprehensive lawn and landscape services. From the installation of landscapes, hardscapes, and drainage systems,
-          as well as the maintenance and enhancements of lawns and landscapes,
-          Brighton Road Landscaping is here to serve you.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link href="/about">
-            <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold transition text-lg">
-              About Us
-            </button>
-          </Link>
-          <Link href="/quote">
-            <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-3 rounded-lg font-semibold transition text-lg">
-              Get a Quote
-            </button>
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-    <motion.div
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="relative h-[260px] md:h-auto md:min-h-[600px]"
-    >
-      <Image
-        src="/images/homepage1.JPG"
-        alt="Complete Landscaping Services"
-        fill
-        className="object-cover"
-      />
-    </motion.div>
-  </div>
-</section>
-
-      {/* Hardscaping — photo left, text right (stacks on mobile) */}
+      {/* Who we are */}
       <section className="bg-white">
         <div className="grid md:grid-cols-2">
-          <div className="relative h-[280px] md:h-auto md:min-h-[600px]">
-            <Image src="/images/hardscape.jpg" alt="Paver steps and river rock built by Brighton Road Landscaping" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-          </div>
-          <div className="flex items-center p-6 py-10 md:p-12 lg:p-20">
+          <div className="flex items-center p-6 py-12 md:p-12 lg:p-20">
             <div>
-              <h2 className="text-4xl md:text-5xl font-display text-gray-900 leading-[1.02] mb-6">
-                Patios, Walkways &amp; Retaining Walls
+              <h2 className="text-4xl md:text-6xl font-display text-gray-900 leading-[0.95] mb-6">
+                One crew, from the first shovel to the last stone
               </h2>
+              <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-5 max-w-xl">
+                Brighton Road Landscaping is based in Plymouth Meeting and builds patios, walkways, retaining walls,
+                drainage and lighting for homes in King of Prussia, Blue Bell, Conshohocken, Wayne, Bryn Mawr, Ardmore
+                and across the Main Line.
+              </p>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 max-w-xl">
-                New patios, walkways, retaining walls, stairs and fireplaces, built in pavers, brick and natural
-                stone. Every hardscape is laid out to fit your property&apos;s style, layout and grade, so it
-                looks right and holds up for years.
+                We dig it out, grade it, compact the base and set every piece ourselves, so the part you never see is
+                built as carefully as the part you do.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/services/hardscaping">
+                <Link href="/quote">
                   <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors">
-                    See Hardscaping
+                    Get a Free Quote
                   </button>
                 </Link>
-                <Link href="/quote">
+                <Link href="/about">
                   <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] rounded-lg font-semibold text-lg transition-colors">
-                    Get a Quote
+                    About Us
                   </button>
                 </Link>
               </div>
             </div>
           </div>
+          <div className="relative h-[420px] md:h-auto md:min-h-[680px]">
+            <Image src="/images/work/crew-team.jpg" alt="The Brighton Road Landscaping crew in front of the company banner" fill className="object-cover object-top" sizes="(min-width: 768px) 50vw, 100vw" />
+          </div>
         </div>
       </section>
 
-      {/* What We Do — one ruled list, each row links to its service page */}
-      <section className="bg-gray-50 py-14 md:py-24">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1fr_2fr] gap-10 md:gap-16">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-display text-gray-900 mb-4">What We Do</h2>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8 max-w-sm">
-              Design, build and upkeep for homes and businesses across Montgomery County and the Main Line.
+      {/* Hardscaping: the four kinds of work, all our own photos */}
+      <section className="bg-[#f4f3ef] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-[1.1fr_1fr] gap-6 md:gap-16 items-end mb-10 md:mb-14">
+            <h2 className="text-5xl md:text-7xl font-display text-gray-900 leading-[0.9]">Hardscaping</h2>
+            <p className="text-lg md:text-xl text-gray-700 leading-relaxed max-w-xl">
+              Patios, walkways, retaining walls and steps in pavers and natural stone. Every photo and video on this
+              site is our own work.
             </p>
-            <Link href="/services" className="hidden md:inline-block">
-              <button className="bg-green-700 hover:bg-green-600 text-white px-7 py-3 rounded-lg font-semibold transition-colors">
-                View All Services
-              </button>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {HARDSCAPE.map((h) => (
+              <Link key={h.title} href={h.href} className="group relative block aspect-[3/4] overflow-hidden rounded-md bg-gray-300">
+                <Image src={h.img} alt={h.alt} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" sizes="(min-width: 1024px) 25vw, 50vw" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <h3 className="absolute left-4 right-4 bottom-4 md:left-5 md:bottom-5 font-display text-white text-2xl md:text-4xl leading-[0.95]">{h.title}</h3>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4">
+            <Link href="/services/hardscaping">
+              <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors">See Hardscaping</button>
+            </Link>
+            <Link href="/gallery">
+              <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-white px-8 py-[10px] rounded-lg font-semibold text-lg transition-colors">See All Our Work</button>
             </Link>
           </div>
-          <ul className="border-t border-gray-300">
-            {[
-              { title: 'Landscape Design & Build', desc: 'Custom landscapes designed and planted for your property', href: '/services/landscape-design', img: '/images/flowerbeds.jpg' },
-              { title: 'Hardscaping', desc: 'Patios, walkways, retaining walls and stonework', href: '/services/hardscaping', img: '/images/hardscape.jpg' },
-              { title: 'Seasonal Cleanups', desc: 'Spring and fall cleanups, leaf removal and fresh mulch', href: '/services/seasonal-cleanups', img: '/images/cleanups.jpg' },
-              { title: 'Drainage & Irrigation', desc: 'French drains and grading for standing water, plus sprinkler systems', href: '/services/drainage', img: '/images/drainage-cover.jpg' },
-              { title: 'Commercial Snow Removal', desc: 'Plowing, salting and sidewalk clearing for commercial properties', href: '/services/commercial-snow-removal', img: '/images/snow.jpg' },
-            ].map((s) => (
-              <li key={s.title} className="border-b border-gray-300">
-                <Link href={s.href} className="group flex items-center gap-4 md:gap-6 py-4 md:py-5">
-                  <div className="relative w-20 h-16 md:w-28 md:h-20 shrink-0 overflow-hidden rounded-md bg-gray-200">
-                    <Image src={s.img} alt="" fill className="object-cover" sizes="112px" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-2xl md:text-3xl text-gray-900 group-hover:text-green-600 transition-colors leading-tight">{s.title}</h3>
-                    <p className="text-gray-600 text-base md:text-lg leading-snug">{s.desc}</p>
-                  </div>
-                </Link>
-              </li>
+        </div>
+      </section>
+
+      {/* One patio, start to finish: a real sequence, so the steps are numbered */}
+      <section className="bg-green-800 text-white py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-[1.1fr_1fr] gap-6 md:gap-16 items-end mb-10 md:mb-14">
+            <h2 className="text-5xl md:text-7xl font-display leading-[0.9]">One patio, start to finish</h2>
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed max-w-xl">
+              A gray paver patio with a seat wall and built-in steps, filmed by our crew on the job this November.
+            </p>
+          </div>
+        </div>
+        <ol className="flex lg:grid lg:grid-cols-5 gap-3 md:gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory px-6 lg:px-6 max-w-7xl lg:mx-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {BUILD.map((b, i) => (
+            <li key={b.clip} className="snap-start shrink-0 w-[72vw] sm:w-[44vw] lg:w-auto">
+              <div className="relative aspect-[9/16] overflow-hidden rounded-md bg-black/30">
+                <LoopVideo src={`/media/${b.clip}.mp4`} poster={`/media/${b.clip}.jpg`} label={b.title} className="absolute inset-0 w-full h-full object-cover" />
+              </div>
+              <div className="mt-4 flex gap-3">
+                <span className="font-display text-3xl leading-none text-green-300 tabular-nums">{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-2xl leading-none">{b.title}</h3>
+                  <p className="text-white/75 mt-2 leading-snug">{b.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Drainage, lighting and planting */}
+      <section className="bg-white py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-4xl md:text-6xl font-display text-gray-900 leading-[0.95] mb-10 md:mb-14 max-w-3xl">Drainage, lighting and planting</h2>
+          <div className="grid md:grid-cols-3 gap-10 md:gap-8">
+            {MORE.map((m) => (
+              <Link key={m.title} href={m.href} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-gray-200">
+                  <Image src={m.img} alt={m.alt} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" sizes="(min-width: 768px) 33vw, 100vw" />
+                </div>
+                <h3 className="font-display text-3xl md:text-4xl text-gray-900 group-hover:text-green-600 transition-colors mt-5 leading-none">{m.title}</h3>
+                <p className="text-gray-600 text-lg mt-3 leading-relaxed">{m.text}</p>
+              </Link>
             ))}
-          </ul>
-          <Link href="/services" className="md:hidden">
-            <button className="w-full bg-green-700 hover:bg-green-600 text-white px-7 py-3 rounded-lg font-semibold transition-colors">
-              View All Services
-            </button>
-          </Link>
+          </div>
+          <p className="mt-12 md:mt-16 pt-6 border-t border-gray-200 text-gray-700 text-lg">
+            We also do{' '}
+            <Link href="/services/seasonal-cleanups" className="font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700">spring and fall cleanups</Link>{' '}
+            and{' '}
+            <Link href="/services/commercial-snow-removal" className="font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700">commercial snow removal</Link>.
+          </p>
         </div>
       </section>
 
@@ -376,7 +351,7 @@ export default function Home() {
       <section className="bg-white">
         <div className="grid md:grid-cols-2">
           <div className="relative h-[280px] md:h-auto md:min-h-[640px]">
-            <Image src="/images/homepage2.JPG" alt="Brighton Road crew aerating a lawn" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+            <Image src="/images/work/crew-on-finished-patio.jpg" alt="Brighton Road crew standing on a paver patio they just finished" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
           <div className="flex items-center p-6 py-10 md:p-12 lg:p-20">
             <div className="w-full">

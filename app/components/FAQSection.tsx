@@ -4,10 +4,11 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 const SERVICES = [
-  { name: 'Landscape Design & Build', href: '/services/landscape-design' },
   { name: 'Hardscaping', href: '/services/hardscaping' },
+  { name: 'Landscape Design & Build', href: '/services/landscape-design' },
+  { name: 'Drainage & Grading', href: '/services/drainage' },
+  { name: 'Landscape Lighting', href: '/services/landscape-lighting' },
   { name: 'Seasonal Cleanups', href: '/services/seasonal-cleanups' },
-  { name: 'Drainage & Irrigation', href: '/services/drainage' },
   { name: 'Commercial Snow Removal', href: '/services/commercial-snow-removal' },
 ];
 

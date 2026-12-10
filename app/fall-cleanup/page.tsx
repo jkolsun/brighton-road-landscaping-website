@@ -63,7 +63,7 @@ export default function FallCleanupPage() {
           </div>
         </div>
       </section>
-      <Split title="Planning a spring project?" image="/images/hardscape-estate.jpg" imageAlt="A paver patio built by Brighton Road Landscaping">
+      <Split title="Planning a spring project?" image="/images/work/patio-gray-seat-wall-steps.jpg" imageAlt="A paver patio with a seat wall and steps built by Brighton Road Landscaping">
         <p>
           Fall is the best time to plan next year&apos;s patio, landscape design or drainage fix. We walk the property,
           draw the plan to scale, and get you on the schedule for spring.

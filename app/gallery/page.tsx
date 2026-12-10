@@ -5,12 +5,56 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import LoopVideo from '@/components/LoopVideo';
 import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon, ArrowsPointingOutIcon } from '@heroicons/react/24/solid';
 
-// Every project photo — new client work first, then the existing portfolio.
+// On-the-job reels from the crew's phones.
+const REELS = [
+  { clip: 'patio-wall-walk', label: 'New patio and retaining wall' },
+  { clip: 'patio-sand-sweep', label: 'Sweeping joint sand into a new patio' },
+  { clip: 'stone-steps', label: 'Bringing in stone for natural steps' },
+  { clip: 'walkway-curved', label: 'A finished curved walkway' },
+];
+
+// Every project photo: hardscape work first, then planting and beds.
 const IMAGES: string[] = [
+  '/images/work/patio-gray-seat-wall-steps.jpg',
+  '/images/work/walkway-curved-pavers.jpg',
+  '/images/work/walkway-flagstone-steps.jpg',
+  '/images/work/patio-gray-full.jpg',
+  '/images/work/natural-stone-steps-from-deck.jpg',
+  '/images/work/patio-tan-seat-wall-steps.jpg',
+  '/images/work/lighting-path-night.jpg',
+  '/images/work/front-stoop-and-walkway.jpg',
+  '/images/work/patio-gray-corner-steps.jpg',
+  '/images/work/walkway-channel-drain.jpg',
+  '/images/work/retaining-wall-arborvitae.jpg',
+  '/images/work/patio-tan-from-deck.jpg',
+  '/images/work/lighting-seat-wall-dusk.jpg',
+  '/images/work/patio-gray-steps-close.jpg',
+  '/images/work/natural-stone-steps.jpg',
+  '/images/work/walkway-channel-drain-driveway.jpg',
+  '/images/work/patio-gray-evening.jpg',
+  '/images/work/side-walkway-river-rock.jpg',
+  '/images/work/patio-pool-3.jpg',
+  '/images/work/patio-tan-steps.jpg',
+  '/images/work/porch-pavers-channel-drain.jpg',
+  '/images/work/patio-gray-wide.jpg',
+  '/images/work/natural-stone-steps-2.jpg',
+  '/images/work/patio-pool-1.jpg',
+  '/images/work/walkway-flagstone-patio.jpg',
+  '/images/work/patio-gray-side-steps.jpg',
+  '/images/work/side-walkway-river-rock-2.jpg',
+  '/images/work/patio-gray-seat-wall.jpg',
+  '/images/work/patio-pool-2.jpg',
+  '/images/work/patio-gray-along-fence.jpg',
+  '/images/work/patio-gray-steps-evening.jpg',
+  '/images/work/planting-mums.jpg',
+  '/images/work/retaining-wall-building.jpg',
+  '/images/work/patio-excavation.jpg',
+  '/images/work/crew-setting-stone-steps.jpg',
+  '/images/work/crew-on-finished-patio.jpg',
   '/images/projects/landscape-design-build-hero.jpg',
-  '/images/projects/hardscaping-hero.jpg',
   '/images/projects/IMG_8166.JPG',
   '/images/projects/IMG_8168.JPG',
   '/images/projects/IMG_8174.JPG',
@@ -32,16 +76,9 @@ const IMAGES: string[] = [
   '/images/projects/IMG_2124.JPG',
   '/images/projects/IMG_0251.JPG',
   '/images/projects/IMG_0252.JPG',
-  '/images/homepage1.JPG',
-  '/images/hardscape.jpg',
-  '/images/hardscape2.jpg',
-  '/images/retaining-wall.jpg',
   '/images/install.JPG',
   '/images/flowerbed.jpg',
   '/images/flowerbeds.jpg',
-  '/images/stripes.jpg',
-  '/images/lawns.jpg',
-  '/images/homepage2.JPG',
   '/images/sprinkle.jpg',
 ];
 
@@ -96,9 +133,26 @@ export default function GalleryPage() {
             OUR WORK
           </h1>
           <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
-            Beds, patios, walkways and cleanups from jobs across Montgomery County and the Main Line.
+            Patios, walkways, walls, steps and plantings from jobs across Montgomery County and the Main Line.
           </p>
         </motion.div>
+      </section>
+
+      {/* Reels */}
+      <section className="bg-green-800 py-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl md:text-5xl font-display text-white mb-6 md:mb-8">On the job</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {REELS.map((r) => (
+              <figure key={r.clip}>
+                <div className="relative aspect-[9/16] overflow-hidden rounded-md bg-black/30">
+                  <LoopVideo src={`/media/${r.clip}.mp4`} poster={`/media/${r.clip}.jpg`} label={r.label} className="absolute inset-0 w-full h-full object-cover" />
+                </div>
+                <figcaption className="text-white/80 mt-3 leading-snug">{r.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Gallery Grid — uniform tiles, no filters */}
@@ -114,7 +168,7 @@ export default function GalleryPage() {
                 viewport={{ once: true, margin: '0px 0px -10% 0px' }}
                 transition={{ duration: 0.35, delay: (index % 4) * 0.05 }}
                 onClick={() => openLightbox(index)}
-                className="group relative aspect-[4/3] rounded-md overflow-hidden cursor-pointer bg-gray-200"
+                className="group relative aspect-[4/5] rounded-md overflow-hidden cursor-pointer bg-gray-200"
                 aria-label={`View project photo ${index + 1}`}
               >
                 <Image

@@ -4,53 +4,45 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
-import {
-  ArrowRightIcon,
-  SparklesIcon,
-  HomeIcon,
-  CloudIcon,
-  WrenchScrewdriverIcon
-} from '@heroicons/react/24/solid';
-import SnowflakeIcon from '@/components/SnowflakeIcon';
-
-// Ordered by value: signature design/build work first, then recurring
-// maintenance, then seasonal — mirrors the homepage hero order.
+// Ordered by what the business is building most: hardscapes first, then the
+// work that goes with them, then seasonal.
 const services = [
-  {
-    name: 'Landscape Design & Build',
-    slug: 'landscape-design',
-    description: 'Custom landscape design and full installation, handled by one in-house crew',
-    image: '/images/flowerbeds.jpg',
-    icon: HomeIcon,
-  },
   {
     name: 'Hardscaping',
     slug: 'hardscaping',
-    description: 'Custom patios, walkways, and retaining walls built to last',
-    image: '/images/hardscape.jpg',
-    icon: WrenchScrewdriverIcon,
+    description: 'Paver patios, walkways, retaining walls and natural stone steps, built from the base up',
+    image: '/images/work/patio-gray-seat-wall-steps.jpg',
+  },
+  {
+    name: 'Landscape Design & Build',
+    slug: 'landscape-design',
+    description: 'Planting plans drawn to scale, then planted by the same in-house crew',
+    image: '/images/work/planting-mums.jpg',
+  },
+  {
+    name: 'Drainage & Grading',
+    slug: 'drainage',
+    description: 'Channel drains, French drains and regrading for standing water, plus sprinkler systems',
+    image: '/images/work/walkway-channel-drain.jpg',
+  },
+  {
+    name: 'Landscape Lighting',
+    slug: 'landscape-lighting',
+    description: 'Path lights and lights built into seat walls and patios',
+    image: '/images/work/lighting-path-night.jpg',
   },
   {
     name: 'Seasonal Cleanups',
     slug: 'seasonal-cleanups',
-    description: 'Spring and fall cleanup services to keep your property pristine',
+    description: 'Spring and fall cleanups, leaf removal and fresh mulch',
     image: '/images/cleanups.jpg',
-    icon: SparklesIcon,
-  },
-  {
-    name: 'Drainage & Irrigation',
-    slug: 'drainage',
-    description: 'French drains and grading to fix standing water, plus sprinkler systems that keep it green',
-    image: '/images/drainage-cover.jpg',
-    icon: CloudIcon,
   },
   {
     name: 'Commercial Snow Removal',
     slug: 'commercial-snow-removal',
-    description: 'Plowing, salting, and sidewalk clearing that keep commercial properties safe and open all winter',
+    description: 'Plowing, salting and sidewalk clearing that keep commercial properties open all winter',
     image: '/images/snow.jpg',
-    icon: SnowflakeIcon,
-  }
+  },
 ];
 
 export default function ServicesPage() {
@@ -80,13 +72,13 @@ export default function ServicesPage() {
           {services.map((service) => (
             <div key={service.name} className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]">
               <Link href={`/services/${service.slug}`} className="group block">
-                <div className="relative h-[340px] md:h-[380px] rounded-lg overflow-hidden bg-gray-200">
+                <div className="relative h-[420px] md:h-[480px] rounded-md overflow-hidden bg-gray-200">
                   <Image
                     src={service.image}
                     alt={service.name}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
