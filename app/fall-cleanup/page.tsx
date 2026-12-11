@@ -65,15 +65,15 @@ export default function FallCleanupPage() {
       </section>
       <Split title="Planning a spring project?" image="/images/work/patio-gray-seat-wall-steps.jpg" imageAlt="A paver patio with a seat wall and steps built by Brighton Road Landscaping">
         <p>
-          Fall is the best time to plan next year&apos;s patio, landscape design or drainage fix. We walk the property,
+          Fall is the best time to plan next year&apos;s patio, landscape design or Belgian block. We walk the property,
           draw the plan to scale, and get you on the schedule for spring.
         </p>
         <p>
-          <Link href="/services/landscape-design" className="text-green-700 font-semibold underline">Landscape design &amp; build</Link>
+          <Link href="/services/landscape-design" className="text-green-700 font-semibold underline">Landscape design</Link>
           {' · '}
           <Link href="/services/hardscaping" className="text-green-700 font-semibold underline">Patios &amp; hardscaping</Link>
           {' · '}
-          <Link href="/services/drainage" className="text-green-700 font-semibold underline">Drainage &amp; irrigation</Link>
+          <Link href="/services/concrete-masonry" className="text-green-700 font-semibold underline">Concrete &amp; masonry</Link>
         </p>
       </Split>
       <Faq heading="Fall cleanup questions" items={FALL_FAQS} />

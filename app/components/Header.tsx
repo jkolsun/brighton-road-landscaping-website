@@ -66,23 +66,23 @@ export default function Header() {
 
         {/* Logo: centered on phones, left on desktop */}
         <Link href="/" aria-label="Brighton Road Landscaping, home" aria-hidden={!logoShown} tabIndex={logoShown ? undefined : -1} className={`justify-self-center md:shrink-0 transition-opacity duration-300 ${logoShown ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMenuOpen(false)}>
-          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[120px] md:w-[160px] h-auto drop-shadow-xl" />
+          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[120px] md:w-[136px] lg:w-[160px] h-auto drop-shadow-xl" />
         </Link>
 
         {/* Desktop: nav links, centered */}
-        <nav className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-9 font-display tracking-wide">
+        <nav className="hidden md:flex flex-1 items-center justify-center gap-5 lg:gap-9 font-display tracking-wide">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} className="py-2 text-xl lg:text-2xl text-white hover:text-green-300 transition-colors drop-shadow-lg">{l.label}</Link>
           ))}
         </nav>
 
-        {/* Desktop: socials + quote, right */}
+        {/* Desktop: socials + quote, right (socials from lg up: on a tablet they push the quote button off the edge, and the footer has them) */}
         <div className="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
-          <div className="flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5">
             <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
             <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
           </div>
-          <Link href="/quote" className="bg-green-600 hover:bg-green-500 text-white px-6 py-2.5 rounded-full font-semibold text-base lg:text-lg shadow-xl transition whitespace-nowrap">Get a Quote</Link>
+          <Link href="/quote" className="bg-green-600 hover:bg-green-500 text-white px-5 lg:px-6 py-2.5 rounded-full font-semibold text-base lg:text-lg shadow-xl transition whitespace-nowrap">Get a Quote</Link>
         </div>
 
         {/* Phones: menu, right */}

@@ -6,28 +6,22 @@ import { AREAS, SITE } from '@/lib/areas'
 // "| Brighton Road Landscaping" template does not double up.
 const META: Record<string, { title: string; description: string; serviceType: string; name: string }> = {
   'landscape-design': {
-    name: 'Landscape design and installation',
+    name: 'Landscape design and planting',
     serviceType: 'Landscape design',
-    title: 'Landscape Design & Installation, Main Line PA | Brighton Road',
-    description: 'Landscape design and build in Plymouth Meeting, Blue Bell, Wayne and the Main Line. Planned to scale in-house, built by our own crew. Free estimates.',
+    title: 'Landscape Design, Main Line PA | Brighton Road',
+    description: 'Landscape design in Plymouth Meeting, Blue Bell, Wayne and the Main Line. Planting plans drawn to scale, then planted by our own crew. Free estimates.',
   },
   hardscaping: {
-    name: 'Hardscaping: paver patios, walkways and retaining walls',
+    name: 'Hardscaping: paver patios, walkways, retaining walls and drainage',
     serviceType: 'Hardscaping',
     title: 'Paver Patios & Hardscaping, Main Line PA | Brighton Road',
-    description: 'Paver, brick and stone patios, walkways, retaining walls and stone steps in Plymouth Meeting, Conshohocken and the Main Line. Free estimates.',
+    description: 'Paver, brick and stone patios, walkways, retaining walls, stone steps and channel drains in Plymouth Meeting, Conshohocken and the Main Line. Free estimates.',
   },
-  'landscape-lighting': {
-    name: 'Landscape lighting',
-    serviceType: 'Landscape lighting',
-    title: 'Landscape Lighting, Main Line PA | Brighton Road',
-    description: 'Path lights, wall lights and patio lighting in Plymouth Meeting, Blue Bell, Wayne and the Main Line, built in with new hardscapes. Free estimates.',
-  },
-  drainage: {
-    name: 'Drainage and grading',
-    serviceType: 'Drainage',
-    title: 'Drainage, Channel Drains & Grading, Main Line PA | Brighton Road',
-    description: 'Channel drains, French drains, yard grading, downspout drainage and sprinkler systems in Plymouth Meeting, King of Prussia and the Main Line. Free estimates.',
+  'concrete-masonry': {
+    name: 'Concrete and masonry: Belgian block, concrete aprons, brick steps and walls',
+    serviceType: 'Masonry',
+    title: 'Concrete, Masonry & Belgian Block, Main Line PA | Brighton Road',
+    description: 'Belgian block driveway aprons, curbs and borders, concrete driveways and pads, brick steps and block walls in Plymouth Meeting and the Main Line. Free estimates.',
   },
   'seasonal-cleanups': {
     name: 'Fall and spring cleanups',

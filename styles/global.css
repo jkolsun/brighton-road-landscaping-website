@@ -83,3 +83,9 @@ video {
 
 
 
+
+/* Homepage hero (tablets and up): the bar over the service on screen fills while its photo shows. */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

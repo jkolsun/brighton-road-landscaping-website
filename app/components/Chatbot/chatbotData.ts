@@ -3,20 +3,20 @@
 
 export const businessInfo = {
   name: "Brighton Road Landscaping LLC",
-  tagline: "A Mowed Lawn for a Reasonable Price",
+  tagline: "Built from the base up.",
   phone: "(484) 535-1936",
   phoneLink: "tel:+14845351936",
   email: "brightonroadlandscaping@gmail.com",
   hours: "24/7, 7 days a week",
   location: "Plymouth Meeting, PA",
   founded: "2022",
-  founderStory: "Brighton Road Landscaping was founded in 2022 by Declan O'Brien when he was just a rising freshman in high school. What started as a small neighborhood lawn mowing service has grown into a full-service landscaping company serving the greater Montgomery County area.",
+  founderStory: "Brighton Road Landscaping was founded in 2022 by Declan O'Brien when he was just a rising freshman in high school. What started as a small neighborhood lawn mowing service has grown into a landscape design, hardscaping and masonry company serving Montgomery County and the Main Line.",
   responseTime: "Within 24 hours",
   formspreeEndpoint: "https://formspree.io/f/myzpnepd",
   formspreeQuestionEndpoint: "https://formspree.io/f/myzpnepd",
   customerCount: "100+",
-  rating: "5.0 stars",
-  yearsExperience: "3+ years",
+  rating: "4.9 stars from 143 Google reviews",
+  yearsExperience: "Since 2022",
   social: {
     facebook: "https://www.facebook.com/BrightonRoadLandscaping",
     instagram: "https://www.instagram.com/brightonroadlandscaping/",
@@ -64,77 +64,56 @@ export const paymentMethods = [
 
 export const services = [
   {
-    id: "commercial-snow-removal",
-    name: "Commercial Snow Removal",
-    shortDesc: "Plowing, salting & sidewalk clearing for commercial properties",
-    fullDesc: "Commercial snow removal including plowing, salting/de-icing, and sidewalk clearing for parking lots, HOA communities, office parks, and retail centers. Seasonal contracts and per-storm service available.",
+    id: "landscape-design",
+    name: "Landscape Design",
+    shortDesc: "Planting plans drawn to scale, then planted by our crew",
+    fullDesc: "Landscape design drawn to scale with professional landscaping software, custom plant selection for the Montgomery County climate, and complete installation including bed preparation, planting and mulching.",
     features: [
-      "Snow plowing for parking lots and drive lanes",
-      "Salting and de-icing treatment",
-      "Sidewalk and walkway clearing",
-      "HOA communities, office parks, and retail centers",
-      "Seasonal contracts or per-storm service"
+      "To-scale design before any work starts",
+      "Custom plant selection for your property",
+      "Privacy screens, shrubs and perennials",
+      "Complete bed preparation and excavation",
+      "Professional planting",
+      "Fresh edging and mulch",
+      "Seasonal color planning"
     ],
-    keywords: ["snow", "snow removal", "plow", "plowing", "salt", "salting", "de-ice", "deice", "ice", "winter", "shovel", "shoveling", "sidewalk", "parking lot", "storm", "commercial snow"],
-    priceRange: "Varies by property - contact for a quote",
-    frequency: "Seasonal contracts and per-storm service",
-    link: "/services/commercial-snow-removal"
+    keywords: ["landscape", "landscaping", "design", "plants", "planting", "flowers", "shrubs", "bushes", "garden", "bed", "beds", "mulch", "installation", "renovate", "renovation", "beautify", "curb appeal", "front yard", "makeover", "redo", "new plants"],
+    priceRange: "Custom quotes based on project scope",
+    process: "Consultation → Design → Approval → Installation",
+    link: "/services/landscape-design"
   },
   {
     id: "hardscaping",
     name: "Hardscaping",
-    shortDesc: "Custom patios, walkways, and retaining walls",
-    fullDesc: "Expert design and installation of patios, walkways, retaining walls, stairs, and fireplaces. Using quality pavers, bricks, and stones with lifetime warranty on workmanship.",
+    shortDesc: "Paver patios, walkways, retaining walls and drainage",
+    fullDesc: "Design and installation of paver, brick and natural stone patios, walkways, retaining walls, seat walls and steps, built on a compacted stone base, with channel drains, French drains and grading built in where water needs somewhere to go.",
     features: [
       "Custom patio design and installation",
-      "Walkways and pathways",
-      "Retaining walls for erosion control and aesthetics",
-      "Outdoor stairs and steps",
-      "Fire pits and fireplaces",
-      "Drainage solutions",
-      "Premium pavers, bricks, and natural stone"
+      "Walkways and front entries",
+      "Retaining walls and seat walls",
+      "Natural stone and paver steps",
+      "Channel drains, French drains and grading",
+      "Pavers, brick and natural stone"
     ],
-    keywords: ["hardscape", "hardscaping", "patio", "patios", "walkway", "walkways", "retaining wall", "pavers", "stone", "brick", "fireplace", "fire pit", "stairs", "steps", "outdoor living", "backyard", "entertaining", "outdoor space"],
+    keywords: ["hardscape", "hardscaping", "patio", "patios", "walkway", "walkways", "retaining wall", "pavers", "stone", "fireplace", "fire pit", "stairs", "outdoor living", "backyard", "entertaining", "outdoor space", "drainage", "drain", "french drain", "channel drain", "standing water", "puddle", "puddles", "flooding", "runoff", "grading", "regrade", "wet yard", "soggy", "water pooling", "erosion"],
     priceRange: "Custom quotes based on project scope",
-    warranty: "Lifetime warranty on workmanship",
     link: "/services/hardscaping"
   },
   {
-    id: "landscape-design",
-    name: "Landscape Design & Installation",
-    shortDesc: "3D design with custom plant selection",
-    fullDesc: "Full landscape design using 3D visualization software, custom plant selection native to the Montgomery County environment, and complete installation including excavation, planting, and mulching.",
+    id: "concrete-masonry",
+    name: "Concrete & Masonry",
+    shortDesc: "Belgian block, concrete aprons, brick steps and walls",
+    fullDesc: "Belgian block driveway aprons, curbs and bed borders set in concrete, concrete driveways, aprons, pads and walkways, brick and paver steps set in mortar, and block seat walls and retaining walls.",
     features: [
-      "3D design visualization before installation",
-      "Custom plant selection for your property",
-      "Native and drought-resistant options",
-      "Complete bed preparation and excavation",
-      "Professional planting",
-      "Premium mulch installation",
-      "Landscape lighting design",
-      "Seasonal color planning"
+      "Belgian block driveway aprons and curbs",
+      "Belgian block bed and walkway borders",
+      "Concrete driveways, aprons, pads and walkways",
+      "Brick steps and landings set in mortar",
+      "Seat walls and retaining walls"
     ],
-    keywords: ["landscape", "landscaping", "design", "plants", "planting", "flowers", "shrubs", "bushes", "garden", "bed", "beds", "mulch", "installation", "renovate", "renovation", "beautify", "curb appeal", "front yard", "makeover", "redo", "new plants"],
-    priceRange: "Custom design packages available",
-    process: "Consultation → 3D Design → Approval → Installation",
-    link: "/services/landscape-design"
-  },
-  {
-    id: "drainage",
-    name: "Drainage",
-    shortDesc: "French drains, grading & yard water solutions",
-    fullDesc: "Drainage solutions that fix standing water and runoff — French drains, channel drains, downspout drainage, dry creek beds, catch basins, and yard regrading to protect your property and foundation.",
-    features: [
-      "French drain installation",
-      "Yard grading & regrading",
-      "Downspout & gutter drainage",
-      "Dry creek beds & catch basins",
-      "Standing water & runoff solutions",
-      "Foundation & basement water protection"
-    ],
-    keywords: ["drainage", "drain", "french drain", "standing water", "puddle", "puddles", "flooding", "flood", "runoff", "grading", "regrade", "wet yard", "soggy", "water pooling", "downspout", "gutter", "erosion", "catch basin", "dry creek", "sump"],
-    priceRange: "Varies by project - contact for free quote",
-    link: "/services/drainage"
+    keywords: ["concrete", "masonry", "mason", "belgian", "belgian block", "cobble", "cobblestone", "curb", "curbing", "apron", "driveway", "pour", "slab", "pad", "brick", "steps", "stoop", "mortar", "block wall", "seat wall"],
+    priceRange: "Custom quotes based on project scope",
+    link: "/services/concrete-masonry"
   },
   {
     id: "seasonal-cleanups",
@@ -155,6 +134,23 @@ export const services = [
     priceRange: "One-time or recurring cleanup packages",
     timing: "Spring (March-May) and Fall (October-December)",
     link: "/services/seasonal-cleanups"
+  },
+  {
+    id: "commercial-snow-removal",
+    name: "Commercial Snow Removal",
+    shortDesc: "Plowing, salting & sidewalk clearing for commercial properties",
+    fullDesc: "Commercial snow removal including plowing, salting/de-icing, and sidewalk clearing for parking lots, HOA communities, office parks, and retail centers. Seasonal contracts and per-storm service available.",
+    features: [
+      "Snow plowing for parking lots and drive lanes",
+      "Salting and de-icing treatment",
+      "Sidewalk and walkway clearing",
+      "HOA communities, office parks, and retail centers",
+      "Seasonal contracts or per-storm service"
+    ],
+    keywords: ["snow", "snow removal", "plow", "plowing", "salt", "salting", "de-ice", "deice", "ice", "winter", "shovel", "shoveling", "sidewalk", "parking lot", "storm", "commercial snow"],
+    priceRange: "Varies by property - contact for a quote",
+    frequency: "Seasonal contracts and per-storm service",
+    link: "/services/commercial-snow-removal"
   }
 ];
 
@@ -272,13 +268,13 @@ export const faqs = [
   {
     category: "business",
     question: "How long have you been in business?",
-    answer: `Brighton Road Landscaping was founded in 2022 by Declan O'Brien. We've grown from a small neighborhood service to serving 100+ happy customers across Montgomery County with a perfect 5.0 star rating!`,
+    answer: `Brighton Road Landscaping was founded in 2022 by Declan O'Brien. We've grown from a small neighborhood service to serving 100+ happy customers across Montgomery County with a 4.9-star rating from 143 Google reviews.`,
     keywords: ["long", "years", "experience", "established", "founded", "history", "background", "started", "new"]
   },
   {
     category: "business",
     question: "Who owns Brighton Road Landscaping?",
-    answer: `Brighton Road Landscaping is a family-owned business founded by Declan O'Brien in 2022 when he was a rising freshman. The team includes Declan, his brothers Aiden and Tristan, and Jared Kolsun. We're young, hardworking, and passionate about what we do!`,
+    answer: `Brighton Road Landscaping is a family-owned business founded by Declan O'Brien in 2022 when he was a rising freshman. Declan and his brothers Aiden and Tristan own it together, and Aiden runs it full time. We're young, hardworking, and passionate about what we do!`,
     keywords: ["owner", "owners", "who", "founded", "family", "run", "operates"]
   },
 
@@ -286,7 +282,7 @@ export const faqs = [
   {
     category: "trust",
     question: "Do you have reviews?",
-    answer: `Absolutely! We have 100+ happy customers and maintain a 5.0 star rating. Check out our testimonials page to see what our customers say, or find us on Google and Facebook!`,
+    answer: `Absolutely! We have a 4.9-star rating from 143 reviews on Google. Check out our testimonials page to see what our customers say, or find us on Google and Facebook!`,
     keywords: ["review", "reviews", "testimonial", "testimonials", "rating", "ratings", "feedback", "reputation"]
   },
   {
@@ -298,7 +294,7 @@ export const faqs = [
   {
     category: "trust",
     question: "Are you any good?",
-    answer: `We take great pride in our work! With 100+ happy customers, a 5.0 star rating, and years of experience, we consistently deliver quality results. Check our testimonials to see what customers say about us!`,
+    answer: `We take great pride in our work! With a 4.9-star rating from 143 Google reviews and crews working since 2022, we consistently deliver quality results. Check our testimonials to see what customers say about us!`,
     keywords: ["good", "quality", "reliable", "trust", "recommend", "worth"]
   },
 
@@ -336,7 +332,7 @@ export const faqs = [
   {
     category: "specific",
     question: "Do you offer lawn mowing?",
-    answer: `We no longer offer recurring lawn mowing service. Our focus is landscape design & build, hardscaping, drainage, seasonal cleanups - and commercial snow removal in the winter. If your yard needs a one-time cut-back or cleanup, our seasonal cleanup crew can absolutely help!`,
+    answer: `We no longer offer recurring lawn mowing service. Our focus is landscape design, hardscaping, concrete and masonry, seasonal cleanups - and commercial snow removal in the winter. If your yard needs a one-time cut-back or cleanup, our seasonal cleanup crew can absolutely help!`,
     keywords: ["mow", "mowing", "lawn mowing", "grass cutting", "weekly mowing", "cut my grass", "lawn care"]
   },
   // Employment
@@ -351,7 +347,7 @@ export const faqs = [
   {
     category: "problems",
     question: "I need help with my yard",
-    answer: `I'd be happy to help! We offer a full range of services including landscape design, hardscaping, drainage, seasonal cleanups, and commercial snow removal. What's going on with your yard that you'd like to address?`,
+    answer: `I'd be happy to help! We offer a full range of services including landscape design, hardscaping, concrete and masonry, seasonal cleanups, and commercial snow removal. What's going on with your yard that you'd like to address?`,
     keywords: ["help", "yard", "need", "want", "looking"]
   },
   {
@@ -398,23 +394,23 @@ export const teamInfo = {
   members: [
     {
       name: "Declan O'Brien",
-      role: "Co-Owner & Founder",
-      bio: "Founded Brighton Road as a rising freshman in high school. Passionate about landscaping and building a business."
+      role: "Founder & Co-Owner",
+      bio: "Started Brighton Road in 2022, the summer before his freshman year of high school, and built it into the company it is today."
     },
     {
       name: "Aiden O'Brien",
-      role: "Team Member",
-      bio: "Studies at Muhlenberg College. Brings energy and dedication to every job."
+      role: "Co-Owner",
+      bio: "Runs Brighton Road full time. Most customers meet Aiden first: he walks the property, writes the estimate and checks in while the crew works."
     },
     {
       name: "Tristan O'Brien",
-      role: "Team Member",
-      bio: "High school sophomore contributing to the family business."
+      role: "Co-Owner",
+      bio: "Joined his brothers in 2024 and works on the crew whenever he's not on the football field."
     },
     {
       name: "Jared Kolsun",
-      role: "Team Member",
-      bio: "Penn State student studying Computer Science and Cybersecurity."
+      role: "Marketing & IT",
+      bio: "Joined in 2025 and runs the website, social media and the systems behind the scenes."
     }
   ]
 };
@@ -429,7 +425,7 @@ export const keySellingPoints = [
   "Young, hardworking team",
   "Licensed and insured",
   "100+ happy customers",
-  "5.0 star average rating",
+  "4.9-star rating from 143 Google reviews",
   "Family-owned and operated",
   "Professional equipment",
   "Reliable and dependable"
@@ -438,7 +434,7 @@ export const keySellingPoints = [
 // Quick reply options for different scenarios
 export const quickReplies = {
   greeting: ["Get a Free Quote", "View Services", "Service Areas", "Contact Info"],
-  services: ["Commercial Snow Removal", "Hardscaping", "Landscape Design", "Drainage", "Seasonal Cleanups"],
+  services: ["Landscape Design", "Hardscaping", "Concrete & Masonry", "Seasonal Cleanups", "Commercial Snow Removal"],
   afterQuote: ["View Services", "Service Areas", "FAQs"],
   afterService: ["Get a Quote", "Other Services", "Contact Info"],
   fallback: ["Get a Quote", "Call Us", "View Services", "FAQs"],

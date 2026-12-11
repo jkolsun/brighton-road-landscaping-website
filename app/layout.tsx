@@ -19,9 +19,9 @@ export const metadata = {
   alternates: { canonical: "./" },
   title: { default: 'Brighton Road Landscaping | Main Line & Montgomery County, PA', template: '%s | Brighton Road Landscaping' },
   description:
-    'Landscape design, paver patios, drainage, fall cleanups and commercial snow removal in Plymouth Meeting, Blue Bell, Wayne and the Main Line. Free estimates.',
+    'Landscape design, paver patios, Belgian block and masonry, fall cleanups and commercial snow removal in Plymouth Meeting, Blue Bell, Wayne and the Main Line. Free estimates.',
   keywords: [
-    'landscaping', 'landscape design', 'hardscaping', 'paver patios', 'drainage', 'French drains',
+    'landscaping', 'landscape design', 'hardscaping', 'paver patios', 'retaining walls', 'Belgian block', 'masonry', 'concrete',
     'commercial snow removal', 'snow plowing', 'seasonal cleanups', 'Main Line landscaping',
     'Montgomery County landscaping', 'Plymouth Meeting', 'Wayne PA', 'Blue Bell', 'Bryn Mawr',
     'Ardmore', 'Conshohocken', 'King of Prussia', 'Radnor', 'Villanova', 'Gladwyne', 'Devon', 'Berwyn',
@@ -29,7 +29,7 @@ export const metadata = {
   openGraph: {
     title: 'Brighton Road Landscaping | Main Line & Montgomery County, PA',
     description:
-      'Landscape design, hardscaping, commercial snow removal, drainage, and seasonal cleanups across the Main Line and Montgomery County, PA.',
+      'Landscape design, hardscaping, concrete and masonry, seasonal cleanups and commercial snow removal across the Main Line and Montgomery County, PA.',
     type: 'website',
     url: "/",
     siteName: "Brighton Road Landscaping",
@@ -73,7 +73,7 @@ fbq('track', 'PageView');`}
             src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
           />
         </noscript>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": [\"LandscapingBusiness\", \"LocalBusiness\"], \"@id\": \"https://www.brightonroadlandscaping.com/#business\", \"name\": \"Brighton Road Landscaping\", \"url\": \"https://www.brightonroadlandscaping.com/\", \"telephone\": \"+14845351936\", \"image\": \"https://www.brightonroadlandscaping.com/images/work/og-patio.jpg\", \"description\": \"Hardscaping, paver patios, walkways, retaining walls, drainage, landscape lighting, landscape design and commercial snow removal across the Main Line and Montgomery County, PA.\", \"priceRange\": \"$\", \"address\": {\"@type\": \"PostalAddress\", \"addressRegion\": \"PA\", \"addressCountry\": \"US\", \"addressLocality\": \"Plymouth Meeting\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Plymouth Meeting, PA\"}, {\"@type\": \"City\", \"name\": \"Conshohocken, PA\"}, {\"@type\": \"City\", \"name\": \"Blue Bell, PA\"}, {\"@type\": \"City\", \"name\": \"King of Prussia, PA\"}, {\"@type\": \"City\", \"name\": \"Audubon, PA\"}, {\"@type\": \"City\", \"name\": \"Fort Washington, PA\"}, {\"@type\": \"City\", \"name\": \"Wayne, PA\"}, {\"@type\": \"City\", \"name\": \"Bryn Mawr, PA\"}, {\"@type\": \"City\", \"name\": \"Ardmore, PA\"}, {\"@type\": \"City\", \"name\": \"Radnor, PA\"}], \"knowsAbout\": [\"Landscape Design\", \"Hardscaping\", \"Paver Patios\", \"Drainage\", \"French Drains\", \"Commercial Snow Removal\", \"Seasonal Cleanups\", \"Fall cleanup\", \"Leaf removal\", \"Paver patios\", \"Retaining walls\", \"Walkways\", \"Landscape Lighting\", \"Channel drains\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://www.brightonroadlandscaping.com/#website\", \"url\": \"https://www.brightonroadlandscaping.com/\", \"name\": \"Brighton Road Landscaping\", \"publisher\": {\"@id\": \"https://www.brightonroadlandscaping.com/#business\"}, \"inLanguage\": \"en-US\"}]}" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": [\"LandscapingBusiness\", \"LocalBusiness\"], \"@id\": \"https://www.brightonroadlandscaping.com/#business\", \"name\": \"Brighton Road Landscaping\", \"url\": \"https://www.brightonroadlandscaping.com/\", \"telephone\": \"+14845351936\", \"image\": \"https://www.brightonroadlandscaping.com/images/work/og-patio.jpg\", \"description\": \"Landscape design, hardscaping, paver patios, walkways, retaining walls, Belgian block, concrete and masonry, seasonal cleanups and commercial snow removal across the Main Line and Montgomery County, PA.\", \"priceRange\": \"$\", \"address\": {\"@type\": \"PostalAddress\", \"addressRegion\": \"PA\", \"addressCountry\": \"US\", \"addressLocality\": \"Plymouth Meeting\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Plymouth Meeting, PA\"}, {\"@type\": \"City\", \"name\": \"Conshohocken, PA\"}, {\"@type\": \"City\", \"name\": \"Blue Bell, PA\"}, {\"@type\": \"City\", \"name\": \"King of Prussia, PA\"}, {\"@type\": \"City\", \"name\": \"Audubon, PA\"}, {\"@type\": \"City\", \"name\": \"Fort Washington, PA\"}, {\"@type\": \"City\", \"name\": \"Wayne, PA\"}, {\"@type\": \"City\", \"name\": \"Bryn Mawr, PA\"}, {\"@type\": \"City\", \"name\": \"Ardmore, PA\"}, {\"@type\": \"City\", \"name\": \"Radnor, PA\"}], \"knowsAbout\": [\"Landscape Design\", \"Hardscaping\", \"Paver Patios\", \"Retaining Walls\", \"Walkways\", \"Belgian Block\", \"Concrete\", \"Masonry\", \"Channel Drains\", \"Seasonal Cleanups\", \"Fall Cleanup\", \"Leaf Removal\", \"Commercial Snow Removal\"]}, {\"@type\": \"WebSite\", \"@id\": \"https://www.brightonroadlandscaping.com/#website\", \"url\": \"https://www.brightonroadlandscaping.com/\", \"name\": \"Brighton Road Landscaping\", \"publisher\": {\"@id\": \"https://www.brightonroadlandscaping.com/#business\"}, \"inLanguage\": \"en-US\"}]}" }} />
       <ScrollToTop />
         <Header />
         <main>{children}</main>

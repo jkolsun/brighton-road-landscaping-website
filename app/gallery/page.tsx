@@ -14,6 +14,8 @@ const REELS = [
   { clip: 'patio-sand-sweep', label: 'Sweeping joint sand into a new patio' },
   { clip: 'stone-steps', label: 'Bringing in stone for natural steps' },
   { clip: 'walkway-curved', label: 'A finished curved walkway' },
+  { clip: 'driveway-entrance', label: 'Belgian block and a concrete apron at a driveway entrance' },
+  { clip: 'brick-steps-mortar', label: 'Setting brick steps in mortar' },
 ];
 
 // Every project photo: hardscape work first, then planting and beds.
@@ -24,13 +26,13 @@ const IMAGES: string[] = [
   '/images/work/patio-gray-full.jpg',
   '/images/work/natural-stone-steps-from-deck.jpg',
   '/images/work/patio-tan-seat-wall-steps.jpg',
-  '/images/work/lighting-path-night.jpg',
+  '/images/work/belgian-block-apron.jpg',
   '/images/work/front-stoop-and-walkway.jpg',
   '/images/work/patio-gray-corner-steps.jpg',
   '/images/work/walkway-channel-drain.jpg',
   '/images/work/retaining-wall-arborvitae.jpg',
   '/images/work/patio-tan-from-deck.jpg',
-  '/images/work/lighting-seat-wall-dusk.jpg',
+  '/images/work/belgian-block-border.jpg',
   '/images/work/patio-gray-steps-close.jpg',
   '/images/work/natural-stone-steps.jpg',
   '/images/work/walkway-channel-drain-driveway.jpg',
@@ -41,6 +43,7 @@ const IMAGES: string[] = [
   '/images/work/porch-pavers-channel-drain.jpg',
   '/images/work/patio-gray-wide.jpg',
   '/images/work/natural-stone-steps-2.jpg',
+  '/images/work/concrete-apron.jpg',
   '/images/work/patio-pool-1.jpg',
   '/images/work/walkway-flagstone-patio.jpg',
   '/images/work/patio-gray-side-steps.jpg',
@@ -53,6 +56,7 @@ const IMAGES: string[] = [
   '/images/work/retaining-wall-building.jpg',
   '/images/work/patio-excavation.jpg',
   '/images/work/crew-setting-stone-steps.jpg',
+  '/images/work/brick-steps-mortar.jpg',
   '/images/work/crew-on-finished-patio.jpg',
   '/images/projects/landscape-design-build-hero.jpg',
   '/images/projects/IMG_8166.JPG',
@@ -133,7 +137,7 @@ export default function GalleryPage() {
             OUR WORK
           </h1>
           <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
-            Patios, walkways, walls, steps and plantings from jobs across Montgomery County and the Main Line.
+            Patios, walkways, walls, steps, Belgian block and plantings from jobs across Montgomery County and the Main Line.
           </p>
         </motion.div>
       </section>
@@ -142,7 +146,7 @@ export default function GalleryPage() {
       <section className="bg-green-800 py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl md:text-5xl font-display text-white mb-6 md:mb-8">On the job</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
             {REELS.map((r) => (
               <figure key={r.clip}>
                 <div className="relative aspect-[9/16] overflow-hidden rounded-md bg-black/30">

@@ -4,32 +4,26 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
-// Ordered by what the business is building most: hardscapes first, then the
-// work that goes with them, then seasonal.
+// In the order the owners asked for (12/11): design, hardscaping, concrete and
+// masonry, then the seasonal work.
 const services = [
   {
-    name: 'Hardscaping',
-    slug: 'hardscaping',
-    description: 'Paver patios, walkways, retaining walls and natural stone steps, built from the base up',
-    image: '/images/work/patio-gray-seat-wall-steps.jpg',
-  },
-  {
-    name: 'Landscape Design & Build',
+    name: 'Landscape Design',
     slug: 'landscape-design',
-    description: 'Planting plans drawn to scale, then planted by the same in-house crew',
+    description: 'Planting plans drawn to scale before we dig, then planted by our own crew',
     image: '/images/work/planting-mums.jpg',
   },
   {
-    name: 'Drainage & Grading',
-    slug: 'drainage',
-    description: 'Channel drains, French drains and regrading for standing water, plus sprinkler systems',
-    image: '/images/work/walkway-channel-drain.jpg',
+    name: 'Hardscaping',
+    slug: 'hardscaping',
+    description: 'Paver patios, walkways, retaining walls, natural stone steps and the drainage under them',
+    image: '/images/work/patio-gray-seat-wall-steps.jpg',
   },
   {
-    name: 'Landscape Lighting',
-    slug: 'landscape-lighting',
-    description: 'Path lights and lights built into seat walls and patios',
-    image: '/images/work/lighting-path-night.jpg',
+    name: 'Concrete & Masonry',
+    slug: 'concrete-masonry',
+    description: 'Belgian block, concrete aprons and driveways, brick steps and block walls',
+    image: '/images/work/belgian-block-apron.jpg',
   },
   {
     name: 'Seasonal Cleanups',

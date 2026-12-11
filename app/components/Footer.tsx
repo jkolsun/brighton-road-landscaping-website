@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={210} height={124} className="w-[150px] h-auto mb-5" />
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-              Hardscaping, landscape design, drainage, lighting, seasonal cleanups and commercial snow removal for homes
+              Landscape design, hardscaping, concrete and masonry, seasonal cleanups and commercial snow removal for homes
               and businesses across Montgomery County and the Main Line. Based in Plymouth Meeting, PA.
             </p>
           </div>

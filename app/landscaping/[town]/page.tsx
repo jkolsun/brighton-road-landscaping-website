@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { town: string } }): Meta
   const a = AREAS.find((x) => x.slug === params.town)
   if (!a) return {}
   const title = `Landscaping, Patios & Fall Cleanup in ${a.name}, PA`
-  const description = `Landscape design, paver patios, drainage and fall leaf cleanups in ${a.name}, PA from Brighton Road Landscaping. Free estimates, call (484) 535-1936.`
+  const description = `Landscape design, paver patios, Belgian block and fall leaf cleanups in ${a.name}, PA from Brighton Road Landscaping. Free estimates, call (484) 535-1936.`
   return {
     title: { absolute: title },
     description,

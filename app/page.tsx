@@ -7,7 +7,7 @@ import FAQSection from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid';
-import { REVIEWS } from '@/data/reviews';
+import { FEATURED, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/data/reviews';
 import HeroReel from '@/components/HeroReel';
 import LoopVideo from '@/components/LoopVideo';
 
@@ -30,10 +30,11 @@ const BUILD = [
   { title: 'Finished', text: 'Joints filled, surface cleaned and the beds along the wall planted.', clip: 'build-5-done' },
 ];
 
+// The rest of the services, in the owners' order (hardscaping has its own section above).
 const MORE = [
-  { title: 'Drainage & Grading', href: '/services/drainage', img: '/images/work/walkway-channel-drain.jpg', alt: 'Paver walkway with a channel drain along the driveway', text: 'Channel drains, French drains and regrading that move water off patios and driveways and away from the house.' },
-  { title: 'Landscape Lighting', href: '/services/landscape-lighting', img: '/images/work/lighting-path-night.jpg', alt: 'Path lights glowing along a walkway and planting bed at night', text: 'Path lights along walkways and beds, and lights set into seat walls, planned along with the hardscape.' },
-  { title: 'Planting & Design', href: '/services/landscape-design', img: '/images/work/planting-mums.jpg', alt: 'Bed planted with red, yellow and pink mums', text: 'Planting plans drawn before we dig, then planted by the same crew: shrubs, screens and seasonal color.' },
+  { title: 'Landscape Design', href: '/services/landscape-design', img: '/images/work/planting-mums.jpg', alt: 'Bed planted with red, yellow and pink mums', text: 'Planting plans drawn to scale before we dig, then planted by the same crew: shrubs, privacy screens and seasonal color.' },
+  { title: 'Concrete & Masonry', href: '/services/concrete-masonry', img: '/images/work/belgian-block-apron.jpg', alt: 'Driveway entrance with a Belgian block band and a new concrete apron', text: 'Belgian block aprons and borders, poured concrete, brick steps set in mortar and block walls.' },
+  { title: 'Seasonal Cleanups', href: '/services/seasonal-cleanups', img: '/images/cleanups.jpg', alt: 'Freshly mulched and edged beds along a brick house', text: 'Spring and fall cleanups: leaves and sticks cleared, beds weeded and edged, and fresh mulch down.' },
 ];
 
 // Official 4-color Google "G".
@@ -59,7 +60,7 @@ export default function Home() {
   // Testimonials carousel
   const [review, setReview] = useState(0);
   const [reviewHeld, setReviewHeld] = useState(false);
-  const rN = REVIEWS.length;
+  const rN = FEATURED.length;
   const goReview = useCallback((d: number) => { setReviewHeld(true); setReview((p) => (p + d + rN) % rN); }, [rN]);
   useEffect(() => {
     if (reviewHeld) return;
@@ -71,17 +72,18 @@ export default function Home() {
     <div>
       {/* Hero: the crew's own job-site footage */}
       <HeroReel>
-        {/* Phones: everything scales with the screen width so the stack fills the hero; short phones get a tighter set. */}
-        <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-14 pb-20 md:pt-24 md:pb-16">
-          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[clamp(180px,58vw,270px)] md:w-[270px] max-md:[@media(max-height:700px)]:w-[140px] h-auto drop-shadow-xl" />
-          <h1 className="mt-8 md:mt-9 max-md:[@media(max-height:700px)]:mt-5 font-display text-white leading-[0.92] text-[clamp(2.875rem,13.5vw,4.5rem)] md:text-7xl lg:text-8xl max-md:[@media(max-height:700px)]:text-[2.625rem] [text-wrap:balance] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
+        {/* Phones: everything scales with the screen width so the stack fills the hero; short phones get a tighter set.
+            Desktop windows under 760px tall (a 1366x768 laptop) get a tighter set too, so the badge clears the header and the buttons clear the service names. */}
+        <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-14 pb-20 md:pt-24 md:pb-32 md:[@media(max-height:760px)]:pt-20 md:[@media(max-height:760px)]:pb-28">
+          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[clamp(180px,58vw,270px)] md:w-[270px] max-md:[@media(max-height:700px)]:w-[140px] md:[@media(max-height:760px)]:w-[190px] h-auto drop-shadow-xl" />
+          <h1 className="mt-8 md:mt-9 max-md:[@media(max-height:700px)]:mt-5 md:[@media(max-height:760px)]:mt-6 font-display text-white leading-[0.92] text-[clamp(2.875rem,13.5vw,4.5rem)] md:text-7xl lg:text-8xl max-md:[@media(max-height:700px)]:text-[2.625rem] md:[@media(max-height:760px)]:text-7xl/[0.92] [text-wrap:balance] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
             Built from<br className="md:hidden" /> the base up.
             <span className="sr-only"> Hardscaping and landscaping in Plymouth Meeting, PA</span>
           </h1>
-          <p className="mt-5 md:mt-6 max-md:[@media(max-height:700px)]:mt-3 text-white/90 text-[clamp(1.0625rem,4.6vw,1.3125rem)] md:text-2xl max-md:[@media(max-height:700px)]:text-[1.0625rem] max-w-[27rem] sm:max-w-2xl leading-snug [text-wrap:balance] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
-            Paver patios, walkways, retaining walls, drainage and lighting for homes across Montgomery County and the Main Line.
+          <p className="mt-5 md:mt-6 max-md:[@media(max-height:700px)]:mt-3 md:[@media(max-height:760px)]:mt-4 text-white/90 text-[clamp(1.0625rem,4.6vw,1.3125rem)] md:text-2xl max-md:[@media(max-height:700px)]:text-[1.0625rem] md:[@media(max-height:760px)]:text-xl/snug max-w-[27rem] sm:max-w-2xl leading-snug [text-wrap:balance] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
+            Landscape design, patios, walls, concrete and masonry for homes across Montgomery County and the Main Line.
           </p>
-          <div className="mt-10 max-md:[@media(max-height:700px)]:mt-6 w-full max-w-[25rem] sm:max-w-none flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
+          <div className="mt-10 max-md:[@media(max-height:700px)]:mt-6 md:[@media(max-height:760px)]:mt-7 w-full max-w-[25rem] sm:max-w-none flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
             <Link href="/quote" className="bg-white hover:bg-green-50 text-green-800 px-9 py-4 max-md:[@media(max-height:700px)]:py-3 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors inline-flex items-center justify-center">Get a Free Quote</Link>
             <a href="tel:4845351936" className="border-2 border-white/80 text-white hover:bg-white/10 px-9 py-[14px] max-md:[@media(max-height:700px)]:py-[10px] rounded-lg font-semibold text-lg md:text-xl transition-colors inline-flex items-center justify-center">Call (484) 535-1936</a>
           </div>
@@ -97,9 +99,9 @@ export default function Home() {
                 One crew, from the first shovel to the last stone
               </h2>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-5 max-w-xl">
-                Brighton Road Landscaping is based in Plymouth Meeting and builds patios, walkways, retaining walls,
-                drainage and lighting for homes in King of Prussia, Blue Bell, Conshohocken, Wayne, Bryn Mawr, Ardmore
-                and across the Main Line.
+                Brighton Road Landscaping is based in Plymouth Meeting. We design landscapes and build patios, walkways,
+                retaining walls, Belgian block and masonry for homes in King of Prussia, Blue Bell, Conshohocken, Wayne,
+                Bryn Mawr, Ardmore and across the Main Line.
               </p>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-8 max-w-xl">
                 We dig it out, grade it, compact the base and set every piece ourselves, so the part you never see is
@@ -171,10 +173,10 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* Drainage, lighting and planting */}
+      {/* Design, masonry and cleanups */}
       <section className="bg-white py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-6xl font-display text-gray-900 leading-[0.95] mb-10 md:mb-14 max-w-3xl">Drainage, lighting and planting</h2>
+          <h2 className="text-4xl md:text-6xl font-display text-gray-900 leading-[0.95] mb-10 md:mb-14 max-w-3xl">Design, masonry and cleanups</h2>
           <div className="grid md:grid-cols-3 gap-10 md:gap-8">
             {MORE.map((m) => (
               <Link key={m.title} href={m.href} className="group block">
@@ -187,9 +189,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-12 md:mt-16 pt-6 border-t border-gray-200 text-gray-700 text-lg">
-            We also do{' '}
-            <Link href="/services/seasonal-cleanups" className="font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700">spring and fall cleanups</Link>{' '}
-            and{' '}
+            In the winter we keep businesses open with{' '}
             <Link href="/services/commercial-snow-removal" className="font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700">commercial snow removal</Link>.
           </p>
         </div>
@@ -204,29 +204,29 @@ export default function Home() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto text-center"
         >
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mb-1 py-2.5 text-gray-700 hover:text-gray-900 transition-colors" aria-label="Read our reviews on Google">
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-1 py-2.5 text-gray-700 hover:text-gray-900 transition-colors" aria-label={`Rated ${GOOGLE_RATING.toFixed(1)} out of 5 from ${GOOGLE_REVIEW_COUNT} Google reviews. Read them on Google`}>
             <GoogleG className="w-6 h-6" />
-            <span className="font-semibold">5.0 on Google</span>
+            <span className="font-semibold">{GOOGLE_RATING.toFixed(1)}</span>
             <span className="text-yellow-500 tracking-tight" aria-hidden>★★★★★</span>
+            <span className="text-gray-600">{GOOGLE_REVIEW_COUNT} Google reviews</span>
           </a>
           <h2 className="text-4xl md:text-5xl font-display text-gray-900 mb-8 md:mb-10">What Our Clients Say</h2>
 
-          {/* Active review — only the current one renders so it sizes to long quotes */}
+          {/* Every featured review sits in the same grid cell, so the box never changes height between them */}
           <div className="grid" aria-live="polite">
-            {REVIEWS.map((r, i) => (
+            {FEATURED.map((r, i) => (
               <figure key={i} aria-hidden={i !== review} className={`[grid-area:1/1] flex flex-col items-center justify-center transition-opacity duration-500 ${i === review ? 'opacity-100' : 'opacity-0 invisible'}`}>
-                <blockquote className="text-gray-800 text-[1.0625rem] md:text-2xl leading-relaxed">“{r.text}”</blockquote>
+                <blockquote className="text-gray-800 text-[1.0625rem] md:text-2xl leading-relaxed whitespace-pre-line">“{r.text}”</blockquote>
                 <figcaption className="mt-5 font-semibold text-green-700 text-lg">{r.name}</figcaption>
               </figure>
             ))}
           </div>
 
-          {/* Arrows + counter, looping */}
-          <div className="flex items-center justify-center gap-6 mt-8">
+          {/* Arrows, looping */}
+          <div className="flex items-center justify-center gap-4 mt-8">
             <button onClick={() => goReview(-1)} aria-label="Previous review" className="w-11 h-11 rounded-full border border-green-700/30 hover:bg-white flex items-center justify-center text-green-700 transition-colors">
               <ChevronLeftIcon className="w-6 h-6" />
             </button>
-            <span className="text-gray-500 font-medium tabular-nums text-sm">{review + 1} / {REVIEWS.length}</span>
             <button onClick={() => goReview(1)} aria-label="Next review" className="w-11 h-11 rounded-full border border-green-700/30 hover:bg-white flex items-center justify-center text-green-700 transition-colors">
               <ChevronRightIcon className="w-6 h-6" />
             </button>
@@ -235,10 +235,10 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 mt-8">
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white border border-gray-200 hover:border-green-300 text-gray-800 font-semibold px-5 py-2.5 rounded-full transition-colors">
               <GoogleG className="w-5 h-5" />
-              See all reviews on Google
+              See all {GOOGLE_REVIEW_COUNT} on Google
             </a>
             <Link href="/testimonials" className="inline-block py-2.5 text-green-700 font-semibold hover:text-green-600 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-600 transition-colors">
-              Read all reviews
+              Read more reviews
             </Link>
           </div>
         </motion.div>

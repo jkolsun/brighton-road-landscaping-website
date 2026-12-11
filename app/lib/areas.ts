@@ -1,8 +1,10 @@
 // Town landing pages + the fall cleanup page share these facts.
 // Distances are straight-line miles from Plymouth Meeting (measured 2026-10-07).
-// Only claims the site already makes elsewhere: in-house design and build,
-// pavers / brick / stone hardscapes, French drains and irrigation, spring and
-// fall cleanups, free no-obligation estimates.
+// Only claims the site already makes elsewhere: in-house design and planting,
+// pavers / brick / stone hardscapes with the drainage under them, Belgian block
+// and masonry, spring and fall cleanups, free no-obligation estimates.
+// Services (12/11, the owners' order): Landscape Design, Hardscaping, Concrete &
+// Masonry, Seasonal Cleanups, Commercial Snow Removal. No lighting page.
 
 export const SITE = 'https://www.brightonroadlandscaping.com'
 export const PHONE = '(484) 535-1936'
@@ -46,7 +48,7 @@ export const AREAS: Area[] = [
     miles: 3,
     where: 'in Whitpain Township, about 3 miles north of Plymouth Meeting',
     intro:
-      'Blue Bell is in Whitpain Township, about 3 miles north of Plymouth Meeting. Larger lots and mature trees make it a natural fit for full landscape design and build projects, paver patios, and a fall cleanup that clears every bed before winter.',
+      'Blue Bell is in Whitpain Township, about 3 miles north of Plymouth Meeting. Larger lots and mature trees make it a natural fit for full landscape design projects, paver patios, and a fall cleanup that clears every bed before winter.',
     image: '/images/work/walkway-flagstone-steps.jpg',
   },
   {
@@ -133,8 +135,8 @@ export const FALL_INCLUDED = [
 export const PROJECTS = [
   {
     href: '/services/landscape-design',
-    title: 'Landscape Design & Build',
-    text: 'A to-scale plan drawn with professional landscaping software, then built by the same in-house crew: beds, plantings, walkways, lighting and stone.',
+    title: 'Landscape Design',
+    text: 'A to-scale planting plan drawn with professional landscaping software, then planted by the same in-house crew: beds, shrubs, privacy screens and seasonal color.',
     image: '/images/projects/landscape-design-build-hero.jpg',
   },
   {
@@ -144,10 +146,10 @@ export const PROJECTS = [
     image: '/images/work/patio-gray-seat-wall-steps.jpg',
   },
   {
-    href: '/services/drainage',
-    title: 'Drainage & Grading',
-    text: 'Channel drains, French drains, regrading, downspout drainage and river rock beds, plus automatic sprinkler systems.',
-    image: '/images/work/walkway-channel-drain.jpg',
+    href: '/services/concrete-masonry',
+    title: 'Concrete & Masonry',
+    text: 'Belgian block driveway aprons, curbs and borders, concrete driveways and pads, brick steps and block walls.',
+    image: '/images/work/belgian-block-apron.jpg',
   },
 ]
 

@@ -1,10 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Footer from '@/components/Footer';
 import { StarIcon } from '@heroicons/react/24/solid';
-import { REVIEWS } from '@/data/reviews';
+import { REVIEWS, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/data/reviews';
+
+const PAGE = 24;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 
 // Official 4-color Google "G".
 function GoogleG({ className = 'w-6 h-6' }: { className?: string }) {
@@ -22,6 +27,8 @@ const initials = (name: string) =>
   name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 export default function TestimonialsPage() {
+  const [shown, setShown] = useState(PAGE);
+  const visible = REVIEWS.slice(0, shown);
   return (
     <>
       {/* Hero */}
@@ -36,14 +43,14 @@ export default function TestimonialsPage() {
             CLIENT REVIEWS
           </h1>
           <p className="text-lg md:text-2xl text-white/90">
-            Every review below is from a real customer on Google.
+            Every review below is from a real customer on Google, copied word for word.
           </p>
           <a
             href="https://share.google/5v5xiQz6FsFcyhFgh"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-3 bg-white rounded-full px-5 py-3 hover:bg-green-50 transition-colors"
-            aria-label="Read our reviews on Google"
+            aria-label={`Rated ${GOOGLE_RATING.toFixed(1)} out of 5 from ${GOOGLE_REVIEW_COUNT} Google reviews. Read them on Google`}
           >
             <GoogleG className="w-7 h-7" />
             <span className="flex gap-0.5">
@@ -51,40 +58,44 @@ export default function TestimonialsPage() {
                 <StarIcon key={i} className="w-5 h-5 text-yellow-400" />
               ))}
             </span>
-            <span className="font-bold text-gray-900">5.0 on Google</span>
+            <span className="font-bold text-gray-900">{GOOGLE_RATING.toFixed(1)}</span>
+            <span className="text-gray-600">{GOOGLE_REVIEW_COUNT} reviews</span>
           </a>
         </motion.div>
       </section>
 
-      {/* Reviews — masonry columns so varying lengths stay tidy */}
+      {/* Reviews: newest first, masonry columns so varying lengths stay tidy, more on request */}
       <section className="py-16 md:py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
-            {REVIEWS.map((r, i) => (
-              <motion.div
-                key={r.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
-                viewport={{ once: true }}
-                className="mb-6 break-inside-avoid bg-white rounded-lg border border-gray-200 p-6"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center font-bold text-sm">
-                      {initials(r.name)}
-                    </div>
-                    <div>
-                      <p className="font-bold text-gray-900 leading-tight">{r.name}</p>
-                      <div className="flex gap-0.5 text-yellow-400 text-sm">
-                        {[...Array(5)].map((_, idx) => (<span key={idx}>★</span>))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-gray-700 leading-relaxed">{r.text}</p>
-              </motion.div>
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
+            {visible.map((r) => (
+              <figure key={`${r.name}-${r.date}-${r.text.slice(0, 24)}`} className="mb-6 break-inside-avoid bg-white rounded-lg border border-gray-200 p-6">
+                <figcaption className="flex items-center gap-3 mb-4">
+                  <span className="w-10 h-10 shrink-0 rounded-full bg-green-700 text-white flex items-center justify-center font-bold text-sm" aria-hidden>
+                    {initials(r.name)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-bold text-gray-900 leading-tight">{r.name}</span>
+                    <span className="flex items-center gap-2 text-sm">
+                      <span className="text-yellow-400 tracking-tight" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span className="text-gray-300">{'★'.repeat(5 - r.rating)}</span></span>
+                      <span className="text-gray-500">{monthYear(r.date)}</span>
+                    </span>
+                  </span>
+                </figcaption>
+                <blockquote className="text-gray-700 leading-relaxed whitespace-pre-line">{r.text}</blockquote>
+              </figure>
             ))}
+          </div>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+            {shown < REVIEWS.length && (
+              <button type="button" onClick={() => setShown((n) => n + PAGE)} className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors">
+                Show more reviews
+              </button>
+            )}
+            <a href="https://share.google/5v5xiQz6FsFcyhFgh" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white border border-gray-200 hover:border-green-300 text-gray-800 font-semibold px-5 py-3 rounded-lg transition-colors">
+              <GoogleG className="w-5 h-5" />
+              See all {GOOGLE_REVIEW_COUNT} on Google
+            </a>
           </div>
         </div>
       </section>
@@ -92,12 +103,11 @@ export default function TestimonialsPage() {
       {/* Stats */}
       <section className="bg-green-700 py-16">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-3 gap-6 md:gap-8 text-center max-w-3xl mx-auto">
             {[
-              { num: '100+', label: 'Happy Customers' },
-              { num: '5.0', label: 'Google Rating' },
-              { num: '5+', label: 'Years of Service' },
-              { num: '100%', label: 'Satisfaction' },
+              { num: GOOGLE_RATING.toFixed(1), label: 'Google rating' },
+              { num: String(GOOGLE_REVIEW_COUNT), label: 'Google reviews' },
+              { num: '2022', label: 'Founded' },
             ].map((s, i) => (
               <motion.div
                 key={s.label}

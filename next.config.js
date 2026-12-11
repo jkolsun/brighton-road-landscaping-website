@@ -14,6 +14,18 @@ const nextConfig = {
         destination: "/services/commercial-snow-removal",
         permanent: true,
       },
+      // 12/11: the owners cut Landscape Lighting and folded Drainage & Grading
+      // into Hardscaping (its channel drains and grading section lives there now).
+      {
+        source: "/services/landscape-lighting",
+        destination: "/services/hardscaping",
+        permanent: true,
+      },
+      {
+        source: "/services/drainage",
+        destination: "/services/hardscaping",
+        permanent: true,
+      },
     ];
   },
   images: {

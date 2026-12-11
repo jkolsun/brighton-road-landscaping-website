@@ -80,6 +80,16 @@ const services: Record<string, Service> = {
         features: ['Boulder and slab steps', 'Flagstone walks and steps', 'Set on a stone base', 'Steps down from decks and doors'],
         media: { kind: 'video', clip: 'stone-steps', alt: 'Mini skid steer carrying a large flat stone to a set of natural stone steps' },
       },
+      {
+        id: 'drainage',
+        title: 'Drainage & Grading',
+        content: [
+          'Water is what ruins a hardscape, so we plan for it from the start. Where a walkway or patio meets the driveway, a channel drain set flush with the pavers catches the runoff along its whole length and carries it away, so the walk stays dry and the base underneath stays solid.',
+          'Around the yard we regrade low spots, run French drains and build river rock beds that move water away from the house instead of letting it sit.',
+        ],
+        features: ['Channel drains set flush with the pavers', 'French drains', 'Yard grading and regrading', 'River rock beds'],
+        media: { kind: 'video', clip: 'channel-drain', alt: 'Crew setting a channel drain into a paver walkway beside the driveway' },
+      },
     ],
     work: [
       { src: W + 'patio-gray-full.jpg', alt: 'Gray paver patio behind a brick house' },
@@ -98,51 +108,82 @@ const services: Record<string, Service> = {
       { src: W + 'patio-gray-along-fence.jpg', alt: 'Paver patio running along an iron fence' },
       { src: W + 'crew-setting-stone-steps.jpg', alt: 'Crew measuring and setting stone steps' },
       { src: W + 'patio-excavation.jpg', alt: 'Ground dug out and leveled for a new patio' },
+      { src: W + 'walkway-channel-drain-driveway.jpg', alt: 'Channel drain along a new walkway beside the driveway' },
+      { src: W + 'side-walkway-river-rock-2.jpg', alt: 'Side walkway with a river rock drainage bed' },
     ],
     serviceArea:
       'Our hardscape installation services are available throughout Plymouth Meeting, Conshohocken, Blue Bell, King of Prussia, Wayne, Bryn Mawr, Ardmore, Radnor, the Main Line, and the greater Montgomery County area. Whether you’re upgrading your home or enhancing a commercial property, we’ll guide you through design, materials, and build a finished product that adds lasting value to your property.',
   },
 
-  'landscape-lighting': {
-    name: 'Landscape Lighting',
-    tagline: 'Path lights, wall lights and patio lighting, planned with the hardscape so the wiring goes in before the stone does.',
-    heroMedia: { kind: 'image', src: W + 'lighting-path-night.jpg', alt: 'Path lights glowing along a walkway and planting bed at night' },
+  'concrete-masonry': {
+    name: 'Concrete & Masonry',
+    tagline: 'Belgian block, poured concrete aprons, brick steps and block walls, set solid so they stay put.',
+    heroMedia: { kind: 'video', clip: 'driveway-entrance', alt: 'A driveway entrance: poured concrete apron at the street, a band of Belgian block, and the paver drive beyond' },
     sections: [
       {
-        id: 'path-lighting',
-        title: 'Path & Garden Lighting',
+        id: 'belgian-block',
+        title: 'Belgian Block',
         content: [
-          'Lights along a walkway make it safe to walk at night and let the plantings show after dark. We place path lights along walks, driveways and beds so the light lands where you walk, not in your eyes.',
-          'Lighting can go into a brand new landscape or be added to the beds and walks you already have.',
+          'Belgian block is cut granite, the same stone that paves the oldest streets in Philadelphia, and it holds up for decades. We lay it as a band across driveway entrances, as a curb along the edge of a driveway, and as a border around beds and walkways.',
+          'Every block is set in concrete and the joints are filled, so the line stays straight and the blocks stay put through freeze and thaw.',
         ],
-        features: ['Walkway and driveway lights', 'Lights for beds and shrubs', 'Placed to avoid glare', 'New or existing landscapes'],
-        media: { kind: 'image', src: W + 'lighting-path-detail.jpg', alt: 'Path lights in a hydrangea bed beside the driveway at night' },
+        features: ['Driveway entrances and aprons', 'Driveway curbs', 'Bed and walkway borders', 'Set in concrete'],
+        media: { kind: 'video', clip: 'belgian-block-border', alt: 'A Belgian block border set in mortar around a front bed' },
       },
       {
-        id: 'wall-lighting',
-        title: 'Lighting Built Into Walls & Patios',
+        id: 'concrete',
+        title: 'Concrete',
         content: [
-          'Lights set under the cap of a seat wall or retaining wall wash the stone and the patio in soft light. Because we build the wall, the wiring runs while the wall goes up, so nothing shows when it is done.',
-          'Planning a new patio or wall? Ask about lighting at the start and we will build it in.',
+          'Concrete driveways, aprons, pads and walkways, poured over a compacted stone base and finished on site. Where a driveway meets the street, a poured apron takes the weight of every car that turns in and gives the edge a clean, finished line.',
+          'Concrete is also what holds the rest of the work up: the footing under a row of Belgian block or a set of steps goes in first, so what sits on top never settles.',
         ],
-        features: ['Lights under wall caps', 'Seat wall and retaining wall lighting', 'Wiring run during the build', 'Planned with your patio'],
-        media: { kind: 'image', src: W + 'lighting-seat-wall-dusk.jpg', alt: 'Lights built into a seat wall beside a paver patio at dusk' },
+        features: ['Driveways and aprons', 'Pads and walkways', 'Footings for steps and block', 'Compacted stone base'],
+        media: { kind: 'image', src: W + 'concrete-apron.jpg', alt: 'New concrete apron at the street with a Belgian block band and a paver driveway behind it' },
+      },
+      {
+        id: 'steps',
+        title: 'Brick Steps & Landings',
+        content: [
+          'Brick and paver steps set in mortar turn a plain concrete stoop or patio into a finished entry. We snap the lines, set each tread and riser level, and build the steps to match the patio or walkway around them.',
+        ],
+        features: ['Steps set in mortar', 'Over existing concrete', 'Landings at doors', 'Matched to the patio'],
+        media: { kind: 'video', clip: 'brick-steps-mortar', alt: 'Crew setting brick steps in mortar on a concrete patio beside the house' },
+      },
+      {
+        id: 'walls',
+        title: 'Seat Walls & Retaining Walls',
+        content: [
+          'Block walls built course by course on a compacted base: seat walls that frame a patio, retaining walls that hold back a slope, and caps glued down so they stay level and tight.',
+          'Steps can be built right into the wall, so the patio, the wall and the steps read as one piece.',
+        ],
+        features: ['Seat walls', 'Retaining walls', 'Steps built into walls', 'Caps glued and level'],
+        media: { kind: 'video', clip: 'seat-wall-build', alt: 'Crew building a curved seat wall around a new paver patio' },
       },
     ],
+    work: [
+      { src: W + 'belgian-block-apron.jpg', alt: 'Driveway entrance with stone pillars, a Belgian block band and a new concrete apron' },
+      { src: W + 'belgian-block-border.jpg', alt: 'Belgian block border around a front bed' },
+      { src: W + 'brick-steps-mortar.jpg', alt: 'Crew setting brick steps on a concrete patio' },
+      { src: W + 'patio-tan-seat-wall-steps.jpg', alt: 'Finished brick steps and a seat wall on a tan paver patio' },
+      { src: W + 'patio-gray-corner-steps.jpg', alt: 'Steps built into the corner of a block seat wall' },
+      { src: W + 'retaining-wall-arborvitae.jpg', alt: 'Block retaining wall with new arborvitae planted behind it' },
+      { src: W + 'patio-gray-side-steps.jpg', alt: 'Block seat wall and steps along the side of a patio' },
+      { src: W + 'retaining-wall-building.jpg', alt: 'Retaining wall going up on a compacted gravel base' },
+    ],
     serviceArea:
-      'We install landscape lighting throughout Plymouth Meeting, Conshohocken, Blue Bell, King of Prussia, Audubon, Fort Washington, Wayne, Bryn Mawr, Ardmore, Radnor and the rest of the Main Line, on its own or as part of a new patio, wall or walkway.',
+      'We build Belgian block, concrete and masonry throughout Plymouth Meeting, Conshohocken, Blue Bell, King of Prussia, Audubon, Fort Washington, Wayne, Bryn Mawr, Ardmore, Radnor and the rest of the Main Line, on its own or as part of a new patio, walkway or driveway.',
   },
 
   'landscape-design': {
-    name: 'Landscape Design & Build',
-    tagline: 'From blueprint to backyard, designed and built in-house.',
+    name: 'Landscape Design',
+    tagline: 'Planting plans drawn to scale before we dig, then planted by our own crew.',
     heroMedia: { kind: 'image', src: '/images/projects/landscape-design-build-hero.jpg', alt: 'New planting bed with fresh black mulch and stepping stones' },
     sections: [
       {
         id: 'design',
         title: 'It Starts With a Plan',
         content: [
-          'Every great landscape starts with a plan. At Brighton Road Landscaping, we sit down with you to understand how you actually want to live in your yard, then translate it into a clear, to-scale design using professional landscaping software. You will see exactly where every bed, walkway, tree, shrub, and light belongs before a single shovel hits the ground.',
+          'Every great landscape starts with a plan. At Brighton Road Landscaping, we sit down with you to understand how you actually want to live in your yard, then translate it into a clear, to-scale design using professional landscaping software. You will see exactly where every bed, walkway, tree and shrub belongs before a single shovel hits the ground.',
           'We account for sun, slope, drainage, and how your plantings will mature, so the design looks just as good in five years as it does on day one.',
         ],
         features: ['3D design software', 'Custom plant selection', 'Sun and drainage planning', 'Built to mature well'],
@@ -163,14 +204,13 @@ const services: Record<string, Service> = {
         title: 'Planting & Seasonal Color',
         content: [
           'Shrubs, privacy screens, perennials and seasonal color, planted in clean beds with fresh edges and mulch. Arborvitae go in along fences and walls for privacy, and fall mums and annuals keep the front beds bright.',
-          'Because we design and install in-house, the same team that drew your plan is the one setting the plants, so nothing gets lost in translation.',
         ],
         features: ['Shrubs and privacy screens', 'Perennials and annuals', 'Fall mums and seasonal color', 'Fresh edging and mulch'],
         media: { kind: 'video', clip: 'planting-mums', alt: 'Front bed planted with red, yellow, pink and orange mums' },
       },
       {
-        id: 'build',
-        title: 'Designed and Built by One Crew',
+        id: 'install',
+        title: 'Planted by the Crew That Drew It',
         content: [
           'The same team that drew your plan is the one excavating beds, amending soil, setting plants, and laying crisp, clean mulch or stone. As a local, family-owned business, we know Montgomery County’s soil, drainage, and weather firsthand, so every bed is built to thrive right here.',
           'The result is a finished landscape with clean lines and healthy plantings that lifts the curb appeal of your entire property.',
@@ -180,70 +220,6 @@ const services: Record<string, Service> = {
     ],
     serviceArea:
       'We proudly design and install landscapes throughout Montgomery County and the Main Line, including Plymouth Meeting, Blue Bell, Conshohocken, King of Prussia, Audubon, Fort Washington, Wayne, Bryn Mawr, Ardmore, and Radnor. As a local, family-owned business, we understand the region’s soil, drainage, and weather conditions, ensuring every project is perfectly tailored to your environment.',
-  },
-
-  drainage: {
-    name: 'Drainage & Grading',
-    tagline: 'Channel drains, French drains and regrading that keep water off your patio and away from your house.',
-    heroMedia: { kind: 'video', clip: 'channel-drain', alt: 'Crew setting a channel drain into a paver walkway' },
-    sections: [
-      {
-        id: 'channel-drains',
-        title: 'Channel Drains',
-        content: [
-          'Where a walkway or patio meets the driveway, water needs a way out. A channel drain is a grated trench set flush with the pavers that catches runoff along its whole length and carries it off, so the walk stays dry and the base underneath stays solid.',
-          'We build them into new walkways and patios, or add them where water already pools.',
-        ],
-        features: ['Set flush with the pavers', 'Along driveways and garages', 'Paired with river rock beds', 'New or existing hardscapes'],
-        media: {
-          kind: 'slides',
-          slides: [
-            { src: W + 'walkway-channel-drain.jpg' },
-            { src: W + 'walkway-channel-drain-driveway.jpg' },
-            { src: W + 'porch-pavers-channel-drain.jpg' },
-            { src: W + 'side-walkway-river-rock-2.jpg' },
-          ],
-        },
-      },
-      {
-        id: 'grading',
-        title: 'French Drains & Yard Grading',
-        content: [
-          'Standing water and soggy spots in your yard are more than an eyesore. They damage your lawn, your landscaping, and even your foundation. We install French drains and regrade problem areas to move water away from your home and keep your property dry.',
-          'We check how water flows across your property, set the grade with a level, and build a solution made to handle heavy Pennsylvania rain, season after season.',
-        ],
-        features: ['French drain installation', 'Yard grading and regrading', 'Standing water fixes', 'Erosion control'],
-        media: { kind: 'video', clip: 'grading-base', alt: 'Crew grading and leveling a stone base' },
-      },
-      {
-        id: 'downspouts',
-        title: 'Downspouts, Catch Basins & Dry Creek Beds',
-        content: [
-          'A complete drainage system manages water from the roof to the street. We handle downspout and gutter drainage, catch basins, and river rock beds that move runoff while looking good.',
-          'Whether you have a wet basement, a flooded walkway, or a yard that never seems to dry out, we design and install the right fix.',
-        ],
-        features: ['Downspout and gutter drainage', 'Catch basins', 'River rock and dry creek beds', 'Foundation water protection'],
-        media: { kind: 'image', src: W + 'side-walkway-river-rock.jpg', alt: 'River rock bed and channel drain beside a side-yard walkway' },
-      },
-      {
-        id: 'irrigation',
-        title: 'Irrigation & Sprinkler Systems',
-        content: [
-          'Once water is moving away from your home, the next step is getting it where your lawn and plantings need it. We design and install automatic sprinkler systems that water every zone (turf, beds and borders) on a schedule that fits the season.',
-          'We also handle spring start-ups, summer adjustments, and fall winterizations so your system runs trouble-free year after year.',
-        ],
-        features: ['Automatic sprinkler systems', 'Zoned watering', 'Smart controllers', 'Spring start-up and winterization'],
-        media: { kind: 'image', src: '/images/sprinkle.jpg', alt: 'Sprinkler head watering a front lawn' },
-      },
-    ],
-    work: [
-      { src: W + 'walkway-channel-drain-driveway.jpg', alt: 'Channel drain along a new walkway beside the driveway' },
-      { src: W + 'porch-pavers-channel-drain.jpg', alt: 'Paver porch with a channel drain at the driveway edge' },
-      { src: W + 'side-walkway-river-rock-2.jpg', alt: 'Side walkway with a river rock drainage bed' },
-      { src: W + 'walkway-flagstone-patio.jpg', alt: 'Flagstone walk with a drain line running off to the lawn' },
-    ],
-    serviceArea:
-      'Brighton Road Landscaping installs drainage and irrigation systems throughout Plymouth Meeting, Conshohocken, Blue Bell, King of Prussia, Audubon, Fort Washington, Wayne, Bryn Mawr, Ardmore, Radnor, and the greater Main Line. Our team understands the region’s soil and grading, so we build drainage that keeps your property dry and protected all year long.',
   },
 
   'seasonal-cleanups': {
