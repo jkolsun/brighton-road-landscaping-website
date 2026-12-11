@@ -71,18 +71,19 @@ export default function Home() {
     <div>
       {/* Hero: the crew's own job-site footage */}
       <HeroReel>
+        {/* Phones: everything scales with the screen width so the stack fills the hero; short phones get a tighter set. */}
         <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-14 pb-20 md:pt-24 md:pb-16">
-          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[170px] sm:w-[220px] md:w-[270px] max-md:[@media(max-height:700px)]:w-[130px] h-auto drop-shadow-xl" />
-          <h1 className="mt-7 md:mt-9 max-md:[@media(max-height:700px)]:mt-5 font-display text-white leading-[0.92] text-[2.875rem] sm:text-7xl lg:text-8xl [text-wrap:balance] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
-            Built from the base up.
+          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[clamp(180px,58vw,270px)] md:w-[270px] max-md:[@media(max-height:700px)]:w-[140px] h-auto drop-shadow-xl" />
+          <h1 className="mt-8 md:mt-9 max-md:[@media(max-height:700px)]:mt-5 font-display text-white leading-[0.92] text-[clamp(2.875rem,13.5vw,4.5rem)] md:text-7xl lg:text-8xl max-md:[@media(max-height:700px)]:text-[2.625rem] [text-wrap:balance] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
+            Built from<br className="md:hidden" /> the base up.
             <span className="sr-only"> Hardscaping and landscaping in Plymouth Meeting, PA</span>
           </h1>
-          <p className="mt-4 md:mt-6 max-md:[@media(max-height:700px)]:mt-3 text-white/90 text-[1.0625rem] md:text-2xl max-w-[22rem] sm:max-w-2xl leading-snug [text-wrap:balance] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
+          <p className="mt-5 md:mt-6 max-md:[@media(max-height:700px)]:mt-3 text-white/90 text-[clamp(1.0625rem,4.6vw,1.3125rem)] md:text-2xl max-md:[@media(max-height:700px)]:text-[1.0625rem] max-w-[27rem] sm:max-w-2xl leading-snug [text-wrap:balance] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
             Paver patios, walkways, retaining walls, drainage and lighting for homes across Montgomery County and the Main Line.
           </p>
-          <div className="mt-8 md:mt-10 max-md:[@media(max-height:700px)]:mt-6 w-full max-w-[20rem] sm:max-w-none flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
-            <Link href="/quote" className="bg-white hover:bg-green-50 text-green-800 px-9 py-3.5 md:py-4 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors inline-flex items-center justify-center">Get a Free Quote</Link>
-            <a href="tel:4845351936" className="border-2 border-white/80 text-white hover:bg-white/10 px-9 py-3 md:py-[14px] rounded-lg font-semibold text-lg md:text-xl transition-colors inline-flex items-center justify-center">Call (484) 535-1936</a>
+          <div className="mt-10 max-md:[@media(max-height:700px)]:mt-6 w-full max-w-[25rem] sm:max-w-none flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
+            <Link href="/quote" className="bg-white hover:bg-green-50 text-green-800 px-9 py-4 max-md:[@media(max-height:700px)]:py-3 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors inline-flex items-center justify-center">Get a Free Quote</Link>
+            <a href="tel:4845351936" className="border-2 border-white/80 text-white hover:bg-white/10 px-9 py-[14px] max-md:[@media(max-height:700px)]:py-[10px] rounded-lg font-semibold text-lg md:text-xl transition-colors inline-flex items-center justify-center">Call (484) 535-1936</a>
           </div>
         </div>
       </HeroReel>
