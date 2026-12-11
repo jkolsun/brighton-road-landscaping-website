@@ -338,10 +338,10 @@ export default function ServiceDetailPage() {
           <p className="text-white/85 text-lg md:text-2xl mt-5 max-w-xl leading-snug">{service.tagline}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link href="/quote">
-              <button className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">Get a Free Quote</button>
+              <button className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Free Quote</button>
             </Link>
             <a href="tel:4845351936">
-              <button className="w-full sm:w-auto border-2 border-white/70 text-white hover:bg-white/10 px-8 py-[14px] rounded-lg font-semibold text-lg transition-colors">Call (484) 535-1936</button>
+              <button className="w-full sm:w-auto border-2 border-white/70 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">Call (484) 535-1936</button>
             </a>
           </div>
           {service.sections.length > 2 && (
@@ -373,7 +373,7 @@ export default function ServiceDetailPage() {
                     </ul>
                   )}
                   <Link href="/quote">
-                    <button className="mt-8 bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors">Get a Quote</button>
+                    <button className="mt-8 bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Quote</button>
                   </Link>
                 </div>
               </div>

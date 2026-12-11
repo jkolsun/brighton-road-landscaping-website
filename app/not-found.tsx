@@ -12,9 +12,9 @@ export default function NotFound() {
           That page moved or never existed. Here are the places most people are looking for.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/" className="bg-white text-green-800 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">Go to the homepage</Link>
-          <Link href="/services" className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[14px] rounded-lg font-semibold text-lg transition-colors">See our services</Link>
-          <Link href="/quote" className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[14px] rounded-lg font-semibold text-lg transition-colors">Get a free quote</Link>
+          <Link href="/" className="bg-white text-green-800 hover:bg-green-50 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Go to the homepage</Link>
+          <Link href="/services" className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">See our services</Link>
+          <Link href="/quote" className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">Get a free quote</Link>
         </div>
       </section>
       <Footer />

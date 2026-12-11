@@ -29,6 +29,23 @@ body {
   }
 }
 
+/* PHONE TYPE SCALE. On phones every heading steps down one size and to the
+   semibold cut, and long body copy drops to a reading size, so the pages read
+   clean instead of loud. Only the plain (phone) size class is matched:
+   md:/lg: sizes are untouched, so tablets and desktop look exactly the same.
+   A heading set to text-4xl renders 30px on a phone, 36px from md up. */
+@media (max-width: 767.98px) {
+  .font-display { font-weight: 600; letter-spacing: 0.01em; }
+  .font-display.text-7xl,
+  .font-display.text-6xl,
+  .font-display.text-5xl { font-size: 2.25rem; line-height: 1.02; }
+  .font-display.text-4xl { font-size: 1.875rem; line-height: 1.06; }
+  .font-display.text-3xl { font-size: 1.625rem; line-height: 1.1; }
+  .font-display.text-2xl { font-size: 1.375rem; line-height: 1.15; }
+  p.text-xl, dd.text-xl, li.text-xl { font-size: 1.0625rem; line-height: 1.6; }
+  p.text-lg, dd.text-lg, li.text-lg { font-size: 1rem; line-height: 1.6; }
+}
+
 /* Visible keyboard focus everywhere */
 :focus-visible {
   outline: 2px solid #4f9d72;

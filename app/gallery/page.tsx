@@ -207,12 +207,12 @@ export default function GalleryPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote">
-              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition-all duration-300">
+              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition-all duration-300">
                 Get a Free Quote
               </button>
             </Link>
             <Link href="/services">
-              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300">
+              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-all duration-300">
                 View Services
               </button>
             </Link>

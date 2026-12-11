@@ -16,10 +16,10 @@ export function Hero({ title, subtitle, image }: { title: string; subtitle: stri
         <h1 className="text-4xl md:text-6xl font-display text-white mb-6 tracking-wide">{title}</h1>
         <p className="text-xl md:text-2xl text-white/90 font-light">{subtitle}</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg inline-flex items-center justify-center gap-2">
+          <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg inline-flex items-center justify-center gap-2">
             Get a Free Quote
           </Link>
-          <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center">
+          <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg inline-flex items-center justify-center">
             Call {PHONE}
           </a>
         </div>
@@ -127,10 +127,10 @@ export function CtaBand({ title, text }: { title: string; text: string }) {
         <h2 className="text-3xl md:text-5xl font-display text-white mb-4">{title}</h2>
         <p className="text-lg md:text-xl text-white/90 mb-8">{text}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg inline-flex items-center justify-center gap-2">
+          <Link href="/quote" className="bg-white text-green-800 hover:bg-green-50 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg inline-flex items-center justify-center gap-2">
             Get a Free Quote
           </Link>
-          <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center">
+          <a href={`tel:${PHONE_TEL}`} className="border-2 border-white/80 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg inline-flex items-center justify-center">
             Call {PHONE}
           </a>
         </div>

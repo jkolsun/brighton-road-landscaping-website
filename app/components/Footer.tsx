@@ -27,9 +27,9 @@ export default function Footer() {
   return (
     <footer className="bg-[#062616] text-white px-6 pt-14 pb-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-10 mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-x-6 gap-y-10 sm:gap-10 mb-12">
           {/* Company */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={210} height={124} className="w-[150px] h-auto mb-5" />
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               Hardscaping, landscape design, drainage, lighting, seasonal cleanups and commercial snow removal for homes
@@ -40,9 +40,9 @@ export default function Footer() {
           {/* Links */}
           <div>
             <h3 className="font-display text-xl mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-sm text-white/75">
+            <ul className="space-y-1 md:space-y-2 text-sm text-white/75">
               {LINKS.map((l) => (
-                <li key={l.href}><Link href={l.href} className="hover:text-white transition-colors">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} className="inline-block py-1 md:py-0 hover:text-white transition-colors">{l.label}</Link></li>
               ))}
             </ul>
           </div>
@@ -50,15 +50,15 @@ export default function Footer() {
           {/* Service areas: one page per town */}
           <div>
             <h3 className="font-display text-xl mb-4">Service Areas</h3>
-            <ul className="space-y-2 text-sm text-white/75">
+            <ul className="space-y-1 md:space-y-2 text-sm text-white/75">
               {AREAS.map((a) => (
-                <li key={a.slug}><Link href={`/landscaping/${a.slug}`} className="hover:text-white transition-colors">{a.name}, PA</Link></li>
+                <li key={a.slug}><Link href={`/landscaping/${a.slug}`} className="inline-block py-1 md:py-0 hover:text-white transition-colors">{a.name}, PA</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="font-display text-xl mb-4">Contact</h3>
             <ul className="text-sm text-white/75 space-y-2 mb-5">
               <li><a href="tel:4845351936" className="text-white font-semibold text-base hover:text-green-300 transition-colors">(484) 535-1936</a></li>

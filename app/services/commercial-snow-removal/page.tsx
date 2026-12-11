@@ -211,7 +211,7 @@ export default function CommercialSnowRemovalPage() {
           </p>
           <div className="mt-10 flex justify-center">
             <Link href="/quote">
-              <button className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-xl font-semibold text-lg md:text-xl">
+              <button className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-3 md:py-4 rounded-xl font-semibold text-base md:text-xl">
                 Get a Snow Removal Quote
               </button>
             </Link>

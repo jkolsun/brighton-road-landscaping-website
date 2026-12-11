@@ -16,6 +16,14 @@ const FB_URL = 'https://www.facebook.com/BrightonRoadLandscaping';
 const IG_URL = 'https://www.instagram.com/brightonroadlandscaping/';
 const GOOGLE_REVIEWS_URL = 'https://share.google/5v5xiQz6FsFcyhFgh';
 
+// Hero text: one service at a time, over the crew's job-site footage.
+const SLIDES: { name: string; tagline: string }[] = [
+  { name: 'Landscape Design & Build', tagline: 'Custom landscapes, designed and installed for your property.' },
+  { name: 'Hardscaping', tagline: 'Paver patios, walkways, and stonework built to last.' },
+  { name: 'Mulch & Garden Beds', tagline: 'Crisp, fresh beds that make the whole yard pop.' },
+  { name: 'Commercial Snow Removal', tagline: 'Plowing, salting, and sidewalk clearing that keep your property safe all winter.' },
+];
+
 // Hardscape work, each tile links to its part of the hardscaping page.
 const HARDSCAPE = [
   { title: 'Paver Patios', href: '/services/hardscaping#patios', img: '/images/work/patio-gray-seat-wall-steps.jpg', alt: 'Gray paver patio with a seat wall and built-in steps' },
@@ -68,6 +76,21 @@ export default function Home() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Hero service carousel (the text rotates; the video background stays)
+  const [active, setActive] = useState(0);
+  const n = SLIDES.length;
+  const go = useCallback((d: number) => setActive((p) => (p + d + n) % n), [n]);
+  useEffect(() => {
+    const t = setInterval(() => setActive((p) => (p + 1) % n), 6500);
+    return () => clearInterval(t);
+  }, [n, active]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [go]);
+  const slide = SLIDES[active];
 
   // Testimonials carousel
   const [review, setReview] = useState(0);
@@ -152,28 +175,40 @@ export default function Home() {
 
       {/* Hero: the crew's own job-site footage */}
       <HeroReel>
-        <div className="h-full max-w-7xl mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-20">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}>
-            <h1 className="font-display text-white leading-[0.88] text-[3.6rem] sm:text-7xl md:text-8xl lg:text-[8.75rem] max-w-5xl [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]">
-              Built from<br /> the base up.
-              <span className="sr-only"> Hardscaping and landscaping in Plymouth Meeting, PA</span>
+        <div className="h-full flex flex-col items-center justify-center text-center px-6 pb-16 md:pb-0">
+          <motion.div key={active} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }} className="max-w-5xl">
+            <p className="text-green-300 font-semibold uppercase tracking-[0.28em] md:tracking-[0.32em] text-[11px] md:text-sm mb-3 md:mb-4 drop-shadow">Brighton Road Landscaping</p>
+            <h1 className="text-white font-display leading-[0.95] text-[2.625rem] sm:text-6xl md:text-7xl lg:text-8xl drop-shadow-2xl">
+              {slide.name}
+              <span className="sr-only"> in Plymouth Meeting, PA: hardscaping and landscaping for Montgomery County and the Main Line</span>
             </h1>
-            <p className="text-white/90 text-lg md:text-2xl mt-5 max-w-2xl leading-snug [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
-              Paver patios, walkways, retaining walls, drainage and lighting for homes across Montgomery County and the Main Line.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link href="/quote" className="sm:w-auto">
-                <button className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-9 py-4 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors">
+            <p className="text-white/90 text-base sm:text-lg md:text-2xl mt-4 md:mt-6 max-w-[20rem] sm:max-w-2xl mx-auto leading-snug [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">{slide.tagline}</p>
+            <div className="mt-8 md:mt-14 flex justify-center">
+              <Link href="/quote" className="w-full max-w-[18rem] sm:max-w-md sm:w-auto">
+                <button className="w-full bg-green-600 hover:bg-green-500 text-white px-8 sm:px-20 py-3.5 sm:py-7 rounded-xl sm:rounded-2xl font-semibold sm:font-bold text-lg sm:text-3xl tracking-tight shadow-2xl shadow-green-950/50 ring-1 ring-white/20 transition transform hover:scale-[1.03]">
                   Get a Free Quote
                 </button>
               </Link>
-              <a href="tel:4845351936" className="sm:w-auto">
-                <button className="w-full sm:w-auto border-2 border-white/80 text-white hover:bg-white/10 px-9 py-[14px] rounded-lg font-semibold text-lg md:text-xl transition-colors">
-                  Call (484) 535-1936
-                </button>
-              </a>
             </div>
           </motion.div>
+        </div>
+
+        {/* Desktop: arrows on the sides */}
+        <button onClick={() => go(-1)} aria-label="Previous service" className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronLeftIcon className="w-7 h-7" /></button>
+        <button onClick={() => go(1)} aria-label="Next service" className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronRightIcon className="w-7 h-7" /></button>
+
+        {/* Dots, with arrows alongside them on phones so they never cover the copy */}
+        <div className="absolute bottom-16 md:bottom-20 inset-x-0 z-30 flex items-center justify-center gap-4">
+          <button onClick={() => go(-1)} aria-label="Previous service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronLeftIcon className="w-5 h-5" /></button>
+          <div className="flex items-center justify-center gap-3">
+            {SLIDES.map((s, idx) => (
+              <button key={s.name} onClick={() => setActive(idx)} aria-label={`Go to ${s.name}`} className={`h-2 rounded-full transition-all duration-300 ${idx === active ? 'w-9 bg-green-400' : 'w-2.5 bg-white/50 hover:bg-white/90'}`} />
+            ))}
+          </div>
+          <button onClick={() => go(1)} aria-label="Next service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronRightIcon className="w-5 h-5" /></button>
+        </div>
+        <div className="absolute bottom-5 md:bottom-6 inset-x-0 z-30 flex justify-center pointer-events-none">
+          <span className="text-white/70 text-xs tracking-[0.3em] uppercase animate-bounce">Scroll ↓</span>
         </div>
       </HeroReel>
 
@@ -194,14 +229,14 @@ export default function Home() {
                 We dig it out, grade it, compact the base and set every piece ourselves, so the part you never see is
                 built as carefully as the part you do.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-4 max-w-md sm:max-w-none">
                 <Link href="/quote">
-                  <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors">
+                  <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors">
                     Get a Free Quote
                   </button>
                 </Link>
                 <Link href="/about">
-                  <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] rounded-lg font-semibold text-lg transition-colors">
+                  <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-green-50 px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors">
                     About Us
                   </button>
                 </Link>
@@ -233,12 +268,12 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4">
+          <div className="mt-8 md:mt-10 grid grid-cols-2 gap-3 sm:flex sm:gap-4 max-w-md sm:max-w-none">
             <Link href="/services/hardscaping">
-              <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors">See Hardscaping</button>
+              <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors">See Hardscaping</button>
             </Link>
             <Link href="/gallery">
-              <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-white px-8 py-[10px] rounded-lg font-semibold text-lg transition-colors">See All Our Work</button>
+              <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-white px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors">See All Our Work</button>
             </Link>
           </div>
         </div>

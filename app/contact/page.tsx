@@ -70,10 +70,10 @@ export default function ContactPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/quote" className="sm:flex-1">
-                <button className="w-full bg-green-700 hover:bg-green-600 text-white px-6 py-4 rounded-lg font-semibold text-lg transition-colors">Get a Free Quote</button>
+                <button className="w-full bg-green-700 hover:bg-green-600 text-white px-6 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Free Quote</button>
               </Link>
               <a href="tel:4845351936" className="sm:flex-1">
-                <button className="w-full border-2 border-green-700 text-green-700 bg-white hover:bg-green-50 px-6 py-[14px] rounded-lg font-semibold text-lg transition-colors">Call Now</button>
+                <button className="w-full border-2 border-green-700 text-green-700 bg-white hover:bg-green-50 px-6 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">Call Now</button>
               </a>
             </div>
           </div>
