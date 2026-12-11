@@ -25,17 +25,19 @@ function PhoneIcon({ className = 'w-5 h-5' }: { className?: string }) {
   );
 }
 
-// One header for every page. On the homepage it floats over the hero video
-// and turns solid green once you scroll; everywhere else it is solid and sticky.
-// Phones: call button left, logo centered, menu right.
+// One header for every page, one fixed size (nothing resizes while you scroll).
+// Homepage: it floats over the hero video, whose own big logo is the one you see;
+// once the hero is half scrolled away the bar turns solid and its logo fades in.
+// Everywhere else it is solid and sticky. Phones: call left, logo centered, menu right.
+// No backdrop blur: blurring over a playing video costs every frame on a phone.
 export default function Header() {
   const overlay = usePathname() === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const at = overlay ? 80 : 20;
-    const onScroll = () => setScrolled(window.scrollY > at);
+    if (!overlay) { setScrolled(false); return; }
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.5);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -51,15 +53,11 @@ export default function Header() {
   const solid = !overlay || scrolled || menuOpen;
   const position = overlay ? 'fixed' : 'sticky';
   // Full class names only: Tailwind cannot see classes stitched together at runtime.
-  const skin = !solid
-    ? 'bg-gradient-to-b from-black/60 to-transparent'
-    : overlay
-      ? 'bg-[#0b4228]/95 backdrop-blur shadow-xl'
-      : 'bg-[#0b4228] shadow-xl';
-  const pad = scrolled ? 'py-1.5 md:py-3' : 'py-2.5 md:py-5';
+  const skin = solid ? 'bg-[#0b4228] shadow-xl' : 'bg-gradient-to-b from-black/60 to-transparent';
+  const logoShown = solid;
 
   return (
-    <header className={`${position} top-0 inset-x-0 z-50 transition-all duration-300 ${skin} ${pad}`}>
+    <header className={`${position} top-0 inset-x-0 z-50 py-2.5 md:py-4 transition-[background-color,box-shadow] duration-300 ${skin}`}>
       <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-[44px_1fr_44px] items-center md:flex md:gap-4">
         {/* Phones: call, left */}
         <a href="tel:4845351936" aria-label="Call (484) 535-1936" className="md:hidden w-11 h-11 rounded-full bg-[#16a34a] active:bg-[#138a3e] flex items-center justify-center text-white shadow-lg">
@@ -67,8 +65,8 @@ export default function Header() {
         </a>
 
         {/* Logo: centered on phones, left on desktop */}
-        <Link href="/" aria-label="Brighton Road Landscaping, home" className="justify-self-center md:shrink-0" onClick={() => setMenuOpen(false)}>
-          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={210} height={124} priority className={`h-auto drop-shadow-2xl transition-all duration-300 ${scrolled ? 'w-[96px] md:w-[140px]' : 'w-[120px] md:w-[180px]'}`} />
+        <Link href="/" aria-label="Brighton Road Landscaping, home" aria-hidden={!logoShown} tabIndex={logoShown ? undefined : -1} className={`justify-self-center md:shrink-0 transition-opacity duration-300 ${logoShown ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setMenuOpen(false)}>
+          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[120px] md:w-[160px] h-auto drop-shadow-xl" />
         </Link>
 
         {/* Desktop: nav links, centered */}

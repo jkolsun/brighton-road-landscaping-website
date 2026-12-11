@@ -48,7 +48,7 @@ export default function HeroReel({ children }: { children: React.ReactNode }) {
         ))}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/75" />
       <div className="relative z-10 h-full">{children}</div>
     </section>
   );

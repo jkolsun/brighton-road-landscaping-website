@@ -13,14 +13,6 @@ import LoopVideo from '@/components/LoopVideo';
 
 const GOOGLE_REVIEWS_URL = 'https://share.google/5v5xiQz6FsFcyhFgh';
 
-// Hero text: one service at a time, over the crew's job-site footage.
-const SLIDES: { name: string; tagline: string }[] = [
-  { name: 'Landscape Design & Build', tagline: 'Custom landscapes, designed and installed for your property.' },
-  { name: 'Hardscaping', tagline: 'Paver patios, walkways, and stonework built to last.' },
-  { name: 'Mulch & Garden Beds', tagline: 'Crisp, fresh beds that make the whole yard pop.' },
-  { name: 'Commercial Snow Removal', tagline: 'Plowing, salting, and sidewalk clearing that keep your property safe all winter.' },
-];
-
 // Hardscape work, each tile links to its part of the hardscaping page.
 const HARDSCAPE = [
   { title: 'Paver Patios', href: '/services/hardscaping#patios', img: '/images/work/patio-gray-seat-wall-steps.jpg', alt: 'Gray paver patio with a seat wall and built-in steps' },
@@ -64,21 +56,6 @@ export default function Home() {
   const isFAQInView = useInView(faqRef, { once: true });
 
 
-  // Hero service carousel (the text rotates; the video background stays)
-  const [active, setActive] = useState(0);
-  const n = SLIDES.length;
-  const go = useCallback((d: number) => setActive((p) => (p + d + n) % n), [n]);
-  useEffect(() => {
-    const t = setInterval(() => setActive((p) => (p + 1) % n), 6500);
-    return () => clearInterval(t);
-  }, [n, active]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [go]);
-  const slide = SLIDES[active];
-
   // Testimonials carousel
   const [review, setReview] = useState(0);
   const [reviewHeld, setReviewHeld] = useState(false);
@@ -94,38 +71,19 @@ export default function Home() {
     <div>
       {/* Hero: the crew's own job-site footage */}
       <HeroReel>
-        <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-32 md:pt-0 md:pb-0">
-          <motion.div key={active} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }} className="max-w-5xl">
-            <p className="text-green-300 font-semibold uppercase tracking-[0.28em] md:tracking-[0.32em] text-[11px] md:text-sm mb-3 md:mb-4 drop-shadow">Brighton Road Landscaping</p>
-            <h1 className="text-white font-display leading-[0.95] text-[2.625rem] sm:text-6xl md:text-7xl lg:text-8xl drop-shadow-2xl [text-wrap:balance]">
-              {slide.name}
-              <span className="sr-only"> in Plymouth Meeting, PA: hardscaping and landscaping for Montgomery County and the Main Line</span>
-            </h1>
-            <p className="text-white/90 text-base sm:text-lg md:text-2xl mt-4 md:mt-6 max-w-[20rem] sm:max-w-2xl mx-auto leading-snug [text-wrap:balance] [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">{slide.tagline}</p>
-            <div className="mt-8 md:mt-14 flex justify-center">
-              <Link href="/quote" className="w-full max-w-[18rem] sm:max-w-md sm:w-auto bg-green-600 hover:bg-green-500 text-white px-8 sm:px-20 py-3.5 sm:py-7 rounded-xl sm:rounded-2xl font-semibold sm:font-bold text-lg sm:text-3xl tracking-tight shadow-2xl shadow-green-950/50 ring-1 ring-white/20 transition transform hover:scale-[1.03] inline-flex items-center justify-center text-center">Get a Free Quote</Link>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Desktop: arrows on the sides */}
-        <button onClick={() => go(-1)} aria-label="Previous service" className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronLeftIcon className="w-7 h-7" /></button>
-        <button onClick={() => go(1)} aria-label="Next service" className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronRightIcon className="w-7 h-7" /></button>
-
-        {/* Dots, with arrows alongside them on phones so they never cover the copy */}
-        <div className="absolute bottom-20 inset-x-0 z-30 flex items-center justify-center gap-4">
-          <button onClick={() => go(-1)} aria-label="Previous service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronLeftIcon className="w-5 h-5" /></button>
-          <div className="flex items-center justify-center">
-            {SLIDES.map((s, idx) => (
-              <button key={s.name} onClick={() => setActive(idx)} aria-label={`Go to ${s.name}`} aria-current={idx === active} className="h-11 px-2.5 flex items-center group">
-                <span className={`block h-2 rounded-full transition-all duration-300 ${idx === active ? 'w-9 bg-green-400' : 'w-2.5 bg-white/50 group-hover:bg-white/90'}`} />
-              </button>
-            ))}
+        <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-14 pb-20 md:pt-24 md:pb-16">
+          <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={434} height={256} priority className="w-[170px] sm:w-[220px] md:w-[270px] max-md:[@media(max-height:700px)]:w-[130px] h-auto drop-shadow-xl" />
+          <h1 className="mt-7 md:mt-9 max-md:[@media(max-height:700px)]:mt-5 font-display text-white leading-[0.92] text-[2.875rem] sm:text-7xl lg:text-8xl [text-wrap:balance] [text-shadow:0_2px_24px_rgba(0,0,0,0.5)]">
+            Built from the base up.
+            <span className="sr-only"> Hardscaping and landscaping in Plymouth Meeting, PA</span>
+          </h1>
+          <p className="mt-4 md:mt-6 max-md:[@media(max-height:700px)]:mt-3 text-white/90 text-[1.0625rem] md:text-2xl max-w-[22rem] sm:max-w-2xl leading-snug [text-wrap:balance] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">
+            Paver patios, walkways, retaining walls, drainage and lighting for homes across Montgomery County and the Main Line.
+          </p>
+          <div className="mt-8 md:mt-10 max-md:[@media(max-height:700px)]:mt-6 w-full max-w-[20rem] sm:max-w-none flex flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4">
+            <Link href="/quote" className="bg-white hover:bg-green-50 text-green-800 px-9 py-3.5 md:py-4 rounded-lg font-semibold text-lg md:text-xl shadow-2xl shadow-black/30 transition-colors inline-flex items-center justify-center">Get a Free Quote</Link>
+            <a href="tel:4845351936" className="border-2 border-white/80 text-white hover:bg-white/10 px-9 py-3 md:py-[14px] rounded-lg font-semibold text-lg md:text-xl transition-colors inline-flex items-center justify-center">Call (484) 535-1936</a>
           </div>
-          <button onClick={() => go(1)} aria-label="Next service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronRightIcon className="w-5 h-5" /></button>
-        </div>
-        <div className="hidden md:flex absolute bottom-6 inset-x-0 z-30 justify-center pointer-events-none">
-          <span className="text-white/70 text-xs tracking-[0.3em] uppercase animate-bounce">Scroll ↓</span>
         </div>
       </HeroReel>
 

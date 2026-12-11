@@ -1084,7 +1084,7 @@ export default function Chatbot() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-12 h-12 md:w-16 md:h-16 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center ${
-          isOpen ? 'bg-gray-700 hover:bg-gray-800 rotate-0' : 'bg-green-700 hover:bg-green-600 animate-pulse'
+          isOpen ? 'bg-gray-700 hover:bg-gray-800 rotate-0' : 'bg-green-700 hover:bg-green-600'
         }`}
         aria-label={isOpen ? 'Close chat' : 'Open chat'}
       >
