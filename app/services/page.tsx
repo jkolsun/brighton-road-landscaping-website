@@ -111,16 +111,8 @@ export default function ServicesPage() {
             Free, no-obligation quotes, usually within 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote">
-              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition">
-                Get Free Quote
-              </button>
-            </Link>
-            <Link href="/contact">
-              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition">
-                Contact Us
-              </button>
-            </Link>
+            <Link href="/quote" className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition inline-flex items-center justify-center text-center">Get Free Quote</Link>
+            <Link href="/contact" className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition inline-flex items-center justify-center text-center">Contact Us</Link>
           </div>
         </motion.div>
       </section>

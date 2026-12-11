@@ -112,11 +112,7 @@ export default function TestimonialsPage() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Link href="/quote">
-              <button className="bg-white text-green-800 hover:bg-gray-100 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition">
-                Get Your Free Quote
-              </button>
-            </Link>
+            <Link href="/quote" className="bg-white text-green-800 hover:bg-gray-100 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition inline-flex items-center justify-center text-center">Get Your Free Quote</Link>
           </div>
         </div>
       </section>

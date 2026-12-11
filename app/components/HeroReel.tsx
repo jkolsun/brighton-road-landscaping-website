@@ -25,7 +25,7 @@ export default function HeroReel({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#0b2a1a]">
+    <section className="relative h-[100svh] min-h-[520px] md:min-h-[600px] w-full overflow-hidden bg-[#0b2a1a]">
       {/* Phones */}
       <div className="absolute inset-0 md:hidden">
         <picture>

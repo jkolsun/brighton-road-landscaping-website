@@ -210,11 +210,7 @@ export default function CommercialSnowRemovalPage() {
             safe all winter.
           </p>
           <div className="mt-10 flex justify-center">
-            <Link href="/quote">
-              <button className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-3 md:py-4 rounded-xl font-semibold text-base md:text-xl">
-                Get a Snow Removal Quote
-              </button>
-            </Link>
+            <Link href="/quote" className="brl-cta-glow bg-green-600 hover:bg-green-500 text-white px-8 py-3 md:py-4 rounded-xl font-semibold text-base md:text-xl inline-flex items-center justify-center text-center">Get a Snow Removal Quote</Link>
           </div>
         </motion.div>
 
@@ -444,11 +440,7 @@ export default function CommercialSnowRemovalPage() {
             Tell us about your property and we will build a snow plan that
             fits it — seasonal contract or per-storm.
           </p>
-          <Link href="/quote">
-            <button className="brl-cta-glow bg-amber-400 hover:bg-amber-300 text-green-900 px-10 py-5 rounded-xl font-bold text-lg md:text-xl">
-              Get a Snow Removal Quote
-            </button>
-          </Link>
+          <Link href="/quote" className="brl-cta-glow bg-amber-400 hover:bg-amber-300 text-green-900 px-10 py-5 rounded-xl font-bold text-lg md:text-xl inline-flex items-center justify-center text-center">Get a Snow Removal Quote</Link>
         </motion.div>
       </section>
 

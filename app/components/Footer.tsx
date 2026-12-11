@@ -25,7 +25,7 @@ const SOCIAL = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#062616] text-white px-6 pt-14 pb-8">
+    <footer className="bg-[#062616] text-white px-6 pt-14 pb-20 md:pb-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-x-6 gap-y-10 sm:gap-10 mb-12">
           {/* Company */}
@@ -39,35 +39,35 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h3 className="font-display text-xl mb-4">Quick Links</h3>
-            <ul className="space-y-1 md:space-y-2 text-sm text-white/75">
+            <h3 className="font-display text-xl mb-1 md:mb-4">Quick Links</h3>
+            <ul className="md:space-y-2 text-sm text-white/75">
               {LINKS.map((l) => (
-                <li key={l.href}><Link href={l.href} className="inline-block py-1 md:py-0 hover:text-white transition-colors">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} className="block py-3 md:inline-block md:py-0 hover:text-white transition-colors">{l.label}</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Service areas: one page per town */}
           <div>
-            <h3 className="font-display text-xl mb-4">Service Areas</h3>
-            <ul className="space-y-1 md:space-y-2 text-sm text-white/75">
+            <h3 className="font-display text-xl mb-1 md:mb-4">Service Areas</h3>
+            <ul className="md:space-y-2 text-sm text-white/75">
               {AREAS.map((a) => (
-                <li key={a.slug}><Link href={`/landscaping/${a.slug}`} className="inline-block py-1 md:py-0 hover:text-white transition-colors">{a.name}, PA</Link></li>
+                <li key={a.slug}><Link href={`/landscaping/${a.slug}`} className="block py-3 md:inline-block md:py-0 hover:text-white transition-colors">{a.name}, PA</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Contact */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="font-display text-xl mb-4">Contact</h3>
-            <ul className="text-sm text-white/75 space-y-2 mb-5">
-              <li><a href="tel:4845351936" className="text-white font-semibold text-base hover:text-green-300 transition-colors">(484) 535-1936</a></li>
-              <li><a href="mailto:brightonroadlandscaping@gmail.com" className="hover:text-white transition-colors break-all">brightonroadlandscaping@gmail.com</a></li>
+            <h3 className="font-display text-xl mb-1 md:mb-4">Contact</h3>
+            <ul className="text-sm text-white/75 mb-4">
+              <li><a href="tel:4845351936" className="inline-block py-2.5 text-white font-semibold text-base hover:text-green-300 transition-colors">(484) 535-1936</a></li>
+              <li><a href="mailto:brightonroadlandscaping@gmail.com" className="inline-block py-3 hover:text-white transition-colors break-all">brightonroadlandscaping@gmail.com</a></li>
               <li>Open 24/7, every day of the week</li>
             </ul>
             <div className="flex gap-3">
               {SOCIAL.map(({ label, href, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
                   <Icon size={16} />
                 </a>
               ))}
@@ -104,10 +104,10 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/50 border-t border-white/10 pt-6">
           <p>© {new Date().getFullYear()} Brighton Road Landscaping LLC. Licensed &amp; insured.</p>
           <p className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/privacy" className="inline-block py-3.5 hover:text-white transition-colors">Privacy Policy</Link>
             <span>
               Website by{' '}
-              <a href="https://www.brightautomations.org/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white underline underline-offset-2 transition-colors">
+              <a href="https://www.brightautomations.org/" target="_blank" rel="noopener noreferrer" className="inline-block py-3.5 text-white/70 hover:text-white underline underline-offset-2 transition-colors">
                 Bright Automations
               </a>
             </span>

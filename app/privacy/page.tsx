@@ -191,7 +191,7 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         <div className="mt-12 border-t border-gray-200 pt-8">
-          <Link href="/" className="font-semibold text-green-700 hover:text-green-600">
+          <Link href="/" className="inline-block py-3 font-semibold text-green-700 hover:text-green-600">
             ← Back to home
           </Link>
         </div>

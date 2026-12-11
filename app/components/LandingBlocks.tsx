@@ -110,7 +110,7 @@ export function AreaLinks({ heading, links }: { heading: string; links: { href: 
         <h2 className="text-2xl md:text-3xl font-display text-gray-900 mb-6">{heading}</h2>
         <div className="flex flex-wrap justify-center gap-3">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="px-4 py-2 rounded-full bg-white border border-green-200 text-green-800 hover:bg-green-700 hover:text-white transition font-medium">
+            <Link key={l.href} href={l.href} className="px-4 py-2.5 rounded-full bg-white border border-green-200 text-green-800 hover:bg-green-700 hover:text-white transition font-medium">
               {l.label}
             </Link>
           ))}

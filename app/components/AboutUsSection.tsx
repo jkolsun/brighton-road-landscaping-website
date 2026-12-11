@@ -73,16 +73,8 @@ export default function AboutUsSection() {
         County. Our brand is known for reliability, honest pricing, and quality work.
       </p>
       <div className="flex flex-col sm:flex-row gap-4">
-        <Link href="/quote">
-          <button className="bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg transition">
-            Get a Quote
-          </button>
-        </Link>
-        <Link href="/join">
-          <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-6 py-3 rounded-lg font-semibold transition">
-            Join Our Team
-          </button>
-        </Link>
+        <Link href="/quote" className="bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg transition inline-flex items-center justify-center text-center">Get a Quote</Link>
+        <Link href="/join" className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-6 py-3 rounded-lg font-semibold transition inline-flex items-center justify-center text-center">Join Our Team</Link>
       </div>
     </motion.div>
     
@@ -173,11 +165,7 @@ export default function AboutUsSection() {
     </div>
 
     <div className="text-center">
-      <Link href="/services">
-        <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg transition text-lg">
-          View All Services
-        </button>
-      </Link>
+      <Link href="/services" className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg transition text-lg inline-flex items-center justify-center text-center">View All Services</Link>
     </div>
   </div>
 </section>

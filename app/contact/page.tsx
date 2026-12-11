@@ -69,12 +69,8 @@ export default function ContactPage() {
               we&apos;ll come back with a free, no-obligation quote.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/quote" className="sm:flex-1">
-                <button className="w-full bg-green-700 hover:bg-green-600 text-white px-6 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Free Quote</button>
-              </Link>
-              <a href="tel:4845351936" className="sm:flex-1">
-                <button className="w-full border-2 border-green-700 text-green-700 bg-white hover:bg-green-50 px-6 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">Call Now</button>
-              </a>
+              <Link href="/quote" className="sm:flex-1 w-full bg-green-700 hover:bg-green-600 text-white px-6 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Get a Free Quote</Link>
+              <a href="tel:4845351936" className="sm:flex-1 w-full border-2 border-green-700 text-green-700 bg-white hover:bg-green-50 px-6 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Call Now</a>
             </div>
           </div>
         </div>

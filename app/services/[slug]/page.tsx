@@ -337,17 +337,13 @@ export default function ServiceDetailPage() {
           <h1 className="font-display leading-[0.88] text-6xl md:text-7xl lg:text-8xl">{service.name}</h1>
           <p className="text-white/85 text-lg md:text-2xl mt-5 max-w-xl leading-snug">{service.tagline}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href="/quote">
-              <button className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Free Quote</button>
-            </Link>
-            <a href="tel:4845351936">
-              <button className="w-full sm:w-auto border-2 border-white/70 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors">Call (484) 535-1936</button>
-            </a>
+            <Link href="/quote" className="w-full sm:w-auto bg-white hover:bg-green-50 text-green-800 px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Get a Free Quote</Link>
+            <a href="tel:4845351936" className="w-full sm:w-auto border-2 border-white/70 text-white hover:bg-white/10 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Call (484) 535-1936</a>
           </div>
           {service.sections.length > 2 && (
-            <nav aria-label={`${service.name} sections`} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-white/80">
+            <nav aria-label={`${service.name} sections`} className="mt-8 flex flex-wrap gap-x-6 text-white/80">
               {service.sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`} className="underline underline-offset-4 decoration-white/30 hover:decoration-white hover:text-white transition-colors">{s.title}</a>
+                <a key={s.id} href={`#${s.id}`} className="inline-block py-2.5 underline underline-offset-4 decoration-white/30 hover:decoration-white hover:text-white transition-colors">{s.title}</a>
               ))}
             </nav>
           )}
@@ -372,9 +368,7 @@ export default function ServiceDetailPage() {
                       ))}
                     </ul>
                   )}
-                  <Link href="/quote">
-                    <button className="mt-8 bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors">Get a Quote</button>
-                  </Link>
+                  <Link href="/quote" className="mt-8 bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Get a Quote</Link>
                 </div>
               </div>
               <div className={`relative aspect-[4/5] md:aspect-auto md:min-h-[720px] overflow-hidden ${mediaRight ? 'md:order-2' : ''}`}>
@@ -390,7 +384,7 @@ export default function ServiceDetailPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-12">
               <h2 className="text-4xl md:text-6xl font-display text-gray-900 leading-[0.95]">Recent {service.name.toLowerCase()} work</h2>
-              <Link href="/gallery" className="font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700 text-lg">See the full gallery</Link>
+              <Link href="/gallery" className="inline-block py-2 font-semibold text-green-700 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-700 text-lg">See the full gallery</Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
               {service.work.map((w) => (

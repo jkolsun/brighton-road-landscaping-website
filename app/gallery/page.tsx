@@ -206,16 +206,8 @@ export default function GalleryPage() {
             Every job on this page started with a quote request. Tell us what you have in mind.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote">
-              <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition-all duration-300">
-                Get a Free Quote
-              </button>
-            </Link>
-            <Link href="/services">
-              <button className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-all duration-300">
-                View Services
-              </button>
-            </Link>
+            <Link href="/quote" className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 md:py-4 rounded-lg font-semibold text-base md:text-lg shadow-lg transition-all duration-300 inline-flex items-center justify-center text-center">Get a Free Quote</Link>
+            <Link href="/services" className="border-2 border-green-700 text-green-700 hover:bg-green-50 px-8 py-[10px] md:py-[14px] rounded-lg font-semibold text-base md:text-lg transition-all duration-300 inline-flex items-center justify-center text-center">View Services</Link>
           </div>
         </motion.div>
       </section>

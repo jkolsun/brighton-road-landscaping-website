@@ -7,13 +7,10 @@ import FAQSection from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid';
-import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { REVIEWS } from '@/data/reviews';
 import HeroReel from '@/components/HeroReel';
 import LoopVideo from '@/components/LoopVideo';
 
-const FB_URL = 'https://www.facebook.com/BrightonRoadLandscaping';
-const IG_URL = 'https://www.instagram.com/brightonroadlandscaping/';
 const GOOGLE_REVIEWS_URL = 'https://share.google/5v5xiQz6FsFcyhFgh';
 
 // Hero text: one service at a time, over the crew's job-site footage.
@@ -47,14 +44,6 @@ const MORE = [
   { title: 'Planting & Design', href: '/services/landscape-design', img: '/images/work/planting-mums.jpg', alt: 'Bed planted with red, yellow and pink mums', text: 'Planting plans drawn before we dig, then planted by the same crew: shrubs, screens and seasonal color.' },
 ];
 
-const NAV = [
-  { label: 'Services', href: '/services' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'About', href: '/about' },
-  { label: 'Reviews', href: '/testimonials' },
-  { label: 'Contact', href: '/contact' },
-];
-
 // Official 4-color Google "G".
 function GoogleG({ className = 'w-6 h-6' }: { className?: string }) {
   return (
@@ -74,8 +63,6 @@ export default function Home() {
   const faqRef = useRef(null);
   const isFAQInView = useInView(faqRef, { once: true });
 
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // Hero service carousel (the text rotates; the video background stays)
   const [active, setActive] = useState(0);
@@ -94,101 +81,29 @@ export default function Home() {
 
   // Testimonials carousel
   const [review, setReview] = useState(0);
+  const [reviewHeld, setReviewHeld] = useState(false);
   const rN = REVIEWS.length;
-  const goReview = useCallback((d: number) => setReview((p) => (p + d + rN) % rN), [rN]);
+  const goReview = useCallback((d: number) => { setReviewHeld(true); setReview((p) => (p + d + rN) % rN); }, [rN]);
   useEffect(() => {
+    if (reviewHeld) return;
     const t = setInterval(() => setReview((p) => (p + 1) % rN), 5500);
     return () => clearInterval(t);
-  }, [rN]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [rN, reviewHeld]);
 
   return (
     <div>
-      {/* Hide the global site header on the landing page only (style unmounts on navigation away) */}
-      <style>{`header.sticky{display:none!important}`}</style>
-
-      {/* Landing navbar — centered, bigger; transparent over hero, solid green on scroll */}
-      <div className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0b4228]/95 backdrop-blur shadow-xl py-3' : 'bg-gradient-to-b from-black/55 to-transparent py-5'}`}>
-        <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center gap-4">
-          {/* Logo — top left */}
-          <Link href="/" aria-label="Brighton Road Landscaping" className="shrink-0">
-            <Image src="/images/brighton-badge-white.png" alt="Brighton Road Landscaping" width={210} height={124} priority className={`h-auto drop-shadow-2xl transition-all duration-300 ${scrolled ? 'w-[116px] md:w-[140px]' : 'w-[128px] md:w-[180px]'}`} />
-          </Link>
-
-          {/* Desktop: centered nav links */}
-          <nav className="hidden md:flex flex-1 items-center justify-center gap-6 lg:gap-9 font-display tracking-wide">
-            {NAV.map((l) => (
-              <Link key={l.href} href={l.href} className="text-xl lg:text-2xl text-white hover:text-green-300 transition-colors drop-shadow-lg">{l.label}</Link>
-            ))}
-          </nav>
-
-          {/* Desktop: socials + quote (right) */}
-          <div className="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
-            <div className="flex items-center gap-2.5">
-              <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
-              <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
-            </div>
-            <Link href="/quote">
-              <button className="bg-green-600 hover:bg-green-500 text-white px-6 py-2.5 rounded-full font-semibold text-base lg:text-lg shadow-xl transition whitespace-nowrap">Get a Quote</button>
-            </Link>
-          </div>
-
-          {/* Mobile: social + phone buttons + hamburger */}
-          <div className="md:hidden ml-auto flex items-center gap-2">
-            <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaFacebookF className="w-4 h-4" /></a>
-            <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="max-[374px]:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-green-500 flex items-center justify-center text-white transition"><FaInstagram className="w-4 h-4" /></a>
-            <a href="tel:4845351936" aria-label="Call" className="w-9 h-9 rounded-full bg-[#16a34a] hover:bg-[#138a3e] flex items-center justify-center text-white transition"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg></a>
-            <button onClick={() => setMenuOpen((o) => !o)} aria-label="Menu" className="text-white p-1.5 -mr-1">
-              {menuOpen ? (
-                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              ) : (
-                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile drawer */}
-        {menuOpen && (
-          <div className="md:hidden bg-[#0b4228] border-t border-white/10 px-6 py-5">
-            <nav className="flex flex-col gap-3 font-display text-white text-2xl">
-              {NAV.map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="hover:text-green-300 transition-colors">{l.label}</Link>
-              ))}
-            </nav>
-            <div className="flex items-center justify-center gap-3 mt-5">
-              <a href={FB_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white"><FaFacebookF className="w-4 h-4" /></a>
-              <a href={IG_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white"><FaInstagram className="w-4 h-4" /></a>
-              <a href="tel:4845351936" aria-label="Call" className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg></a>
-            </div>
-            <Link href="/quote" onClick={() => setMenuOpen(false)}>
-              <button className="w-full mt-5 bg-green-600 hover:bg-green-500 text-white py-3 rounded-full font-semibold text-lg shadow-xl">Get a Quote</button>
-            </Link>
-          </div>
-        )}
-      </div>
-
       {/* Hero: the crew's own job-site footage */}
       <HeroReel>
-        <div className="h-full flex flex-col items-center justify-center text-center px-6 pb-16 md:pb-0">
+        <div className="h-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-32 md:pt-0 md:pb-0">
           <motion.div key={active} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }} className="max-w-5xl">
             <p className="text-green-300 font-semibold uppercase tracking-[0.28em] md:tracking-[0.32em] text-[11px] md:text-sm mb-3 md:mb-4 drop-shadow">Brighton Road Landscaping</p>
-            <h1 className="text-white font-display leading-[0.95] text-[2.625rem] sm:text-6xl md:text-7xl lg:text-8xl drop-shadow-2xl">
+            <h1 className="text-white font-display leading-[0.95] text-[2.625rem] sm:text-6xl md:text-7xl lg:text-8xl drop-shadow-2xl [text-wrap:balance]">
               {slide.name}
               <span className="sr-only"> in Plymouth Meeting, PA: hardscaping and landscaping for Montgomery County and the Main Line</span>
             </h1>
-            <p className="text-white/90 text-base sm:text-lg md:text-2xl mt-4 md:mt-6 max-w-[20rem] sm:max-w-2xl mx-auto leading-snug [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">{slide.tagline}</p>
+            <p className="text-white/90 text-base sm:text-lg md:text-2xl mt-4 md:mt-6 max-w-[20rem] sm:max-w-2xl mx-auto leading-snug [text-wrap:balance] [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">{slide.tagline}</p>
             <div className="mt-8 md:mt-14 flex justify-center">
-              <Link href="/quote" className="w-full max-w-[18rem] sm:max-w-md sm:w-auto">
-                <button className="w-full bg-green-600 hover:bg-green-500 text-white px-8 sm:px-20 py-3.5 sm:py-7 rounded-xl sm:rounded-2xl font-semibold sm:font-bold text-lg sm:text-3xl tracking-tight shadow-2xl shadow-green-950/50 ring-1 ring-white/20 transition transform hover:scale-[1.03]">
-                  Get a Free Quote
-                </button>
-              </Link>
+              <Link href="/quote" className="w-full max-w-[18rem] sm:max-w-md sm:w-auto bg-green-600 hover:bg-green-500 text-white px-8 sm:px-20 py-3.5 sm:py-7 rounded-xl sm:rounded-2xl font-semibold sm:font-bold text-lg sm:text-3xl tracking-tight shadow-2xl shadow-green-950/50 ring-1 ring-white/20 transition transform hover:scale-[1.03] inline-flex items-center justify-center text-center">Get a Free Quote</Link>
             </div>
           </motion.div>
         </div>
@@ -198,16 +113,18 @@ export default function Home() {
         <button onClick={() => go(1)} aria-label="Next service" className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur items-center justify-center text-white transition"><ChevronRightIcon className="w-7 h-7" /></button>
 
         {/* Dots, with arrows alongside them on phones so they never cover the copy */}
-        <div className="absolute bottom-16 md:bottom-20 inset-x-0 z-30 flex items-center justify-center gap-4">
+        <div className="absolute bottom-20 inset-x-0 z-30 flex items-center justify-center gap-4">
           <button onClick={() => go(-1)} aria-label="Previous service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronLeftIcon className="w-5 h-5" /></button>
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center">
             {SLIDES.map((s, idx) => (
-              <button key={s.name} onClick={() => setActive(idx)} aria-label={`Go to ${s.name}`} className={`h-2 rounded-full transition-all duration-300 ${idx === active ? 'w-9 bg-green-400' : 'w-2.5 bg-white/50 hover:bg-white/90'}`} />
+              <button key={s.name} onClick={() => setActive(idx)} aria-label={`Go to ${s.name}`} aria-current={idx === active} className="h-11 px-2.5 flex items-center group">
+                <span className={`block h-2 rounded-full transition-all duration-300 ${idx === active ? 'w-9 bg-green-400' : 'w-2.5 bg-white/50 group-hover:bg-white/90'}`} />
+              </button>
             ))}
           </div>
           <button onClick={() => go(1)} aria-label="Next service" className="md:hidden w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur flex items-center justify-center text-white transition shrink-0"><ChevronRightIcon className="w-5 h-5" /></button>
         </div>
-        <div className="absolute bottom-5 md:bottom-6 inset-x-0 z-30 flex justify-center pointer-events-none">
+        <div className="hidden md:flex absolute bottom-6 inset-x-0 z-30 justify-center pointer-events-none">
           <span className="text-white/70 text-xs tracking-[0.3em] uppercase animate-bounce">Scroll ↓</span>
         </div>
       </HeroReel>
@@ -230,16 +147,8 @@ export default function Home() {
                 built as carefully as the part you do.
               </p>
               <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-4 max-w-md sm:max-w-none">
-                <Link href="/quote">
-                  <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors">
-                    Get a Free Quote
-                  </button>
-                </Link>
-                <Link href="/about">
-                  <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-green-50 px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors">
-                    About Us
-                  </button>
-                </Link>
+                <Link href="/quote" className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">Get a Free Quote</Link>
+                <Link href="/about" className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-green-50 px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">About Us</Link>
               </div>
             </div>
           </div>
@@ -269,12 +178,8 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-8 md:mt-10 grid grid-cols-2 gap-3 sm:flex sm:gap-4 max-w-md sm:max-w-none">
-            <Link href="/services/hardscaping">
-              <button className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors">See Hardscaping</button>
-            </Link>
-            <Link href="/gallery">
-              <button className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-white px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors">See All Our Work</button>
-            </Link>
+            <Link href="/services/hardscaping" className="w-full sm:w-auto bg-green-700 hover:bg-green-600 text-white px-4 sm:px-8 py-3 rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">See Hardscaping</Link>
+            <Link href="/gallery" className="w-full sm:w-auto border-2 border-green-700 text-green-700 hover:bg-white px-4 sm:px-8 py-[10px] rounded-lg font-semibold text-base md:text-lg transition-colors inline-flex items-center justify-center text-center">See All Our Work</Link>
           </div>
         </div>
       </section>
@@ -340,7 +245,7 @@ export default function Home() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto text-center"
         >
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mb-3 text-gray-700 hover:text-gray-900 transition-colors" aria-label="Read our reviews on Google">
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mb-1 py-2.5 text-gray-700 hover:text-gray-900 transition-colors" aria-label="Read our reviews on Google">
             <GoogleG className="w-6 h-6" />
             <span className="font-semibold">5.0 on Google</span>
             <span className="text-yellow-500 tracking-tight" aria-hidden>★★★★★</span>
@@ -348,16 +253,14 @@ export default function Home() {
           <h2 className="text-4xl md:text-5xl font-display text-gray-900 mb-8 md:mb-10">What Our Clients Say</h2>
 
           {/* Active review — only the current one renders so it sizes to long quotes */}
-          <motion.figure
-            key={review}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="min-h-[13rem] md:min-h-[10rem] flex flex-col items-center justify-center"
-          >
-            <blockquote className="text-gray-800 text-xl md:text-2xl leading-relaxed">“{REVIEWS[review].text}”</blockquote>
-            <figcaption className="mt-5 font-semibold text-green-700 text-lg">{REVIEWS[review].name}</figcaption>
-          </motion.figure>
+          <div className="grid" aria-live="polite">
+            {REVIEWS.map((r, i) => (
+              <figure key={i} aria-hidden={i !== review} className={`[grid-area:1/1] flex flex-col items-center justify-center transition-opacity duration-500 ${i === review ? 'opacity-100' : 'opacity-0 invisible'}`}>
+                <blockquote className="text-gray-800 text-[1.0625rem] md:text-2xl leading-relaxed">“{r.text}”</blockquote>
+                <figcaption className="mt-5 font-semibold text-green-700 text-lg">{r.name}</figcaption>
+              </figure>
+            ))}
+          </div>
 
           {/* Arrows + counter, looping */}
           <div className="flex items-center justify-center gap-6 mt-8">
@@ -375,7 +278,7 @@ export default function Home() {
               <GoogleG className="w-5 h-5" />
               See all reviews on Google
             </a>
-            <Link href="/testimonials" className="text-green-700 font-semibold hover:text-green-600 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-600 transition-colors">
+            <Link href="/testimonials" className="inline-block py-2.5 text-green-700 font-semibold hover:text-green-600 underline underline-offset-4 decoration-green-700/30 hover:decoration-green-600 transition-colors">
               Read all reviews
             </Link>
           </div>
@@ -444,11 +347,7 @@ export default function Home() {
                 tradespeople. We're proud to sponsor the Williamson College of Trades Career Fair 
                 and actively recruit talented individuals who share our passion for quality landscaping.
               </p>
-              <Link href="/join">
-                <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg transition font-semibold">
-                  Join Our Team
-                </button>
-              </Link>
+              <Link href="/join" className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg transition font-semibold inline-flex items-center justify-center text-center">Join Our Team</Link>
             </div>
           </motion.div>
         </div>
@@ -496,11 +395,7 @@ export default function Home() {
                 behind the scenes — so our team can stay focused on what we do best: your property.
                 Bright Automations builds custom software and automation for local service businesses.
               </p>
-              <a href="https://www.brightautomations.org/" target="_blank" rel="noopener noreferrer">
-                <button className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg transition font-semibold">
-                  Visit Bright Automations
-                </button>
-              </a>
+              <a href="https://www.brightautomations.org/" target="_blank" rel="noopener noreferrer" className="bg-green-700 hover:bg-green-600 text-white px-8 py-3 rounded-lg transition font-semibold inline-flex items-center justify-center text-center">Visit Bright Automations</a>
             </div>
           </motion.div>
         </div>

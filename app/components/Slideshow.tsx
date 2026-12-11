@@ -51,14 +51,17 @@ export default function Slideshow({ slides, interval = 3800 }: { slides: Slide[]
       ))}
 
       {/* dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex z-10">
         {slides.map((_, i) => (
           <button
             key={i}
             aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === active}
             onClick={() => setActive(i)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
-          />
+            className="h-11 px-2.5 flex items-center group"
+          >
+            <span className={`block h-2.5 rounded-full shadow transition-all duration-300 ${i === active ? 'w-6 bg-white' : 'w-2.5 bg-white/60 group-hover:bg-white/90'}`} />
+          </button>
         ))}
       </div>
     </div>
